@@ -1,0 +1,165 @@
+<Page ux:Class="Discover" Color="Night">
+    <ScrollView ux:Name="feed" MaxWidth="1120">
+        <StackPanel>
+            <Panel ux:Name="bill" Height="354" ClipToBounds="true">
+                <WhileWindowSize GreaterThan="390,730">
+                    <Change bill.Height="414" />
+                </WhileWindowSize>
+                <WhileWindowSize GreaterThan="520,490">
+                    <Change bill.Height="442" />
+                </WhileWindowSize>
+                <WhileWindowSize LessThan="9999,490">
+                    <Change bill.Height="322" />
+                </WhileWindowSize>
+                <WhileWindowSize LessThan="355,640">
+                    <Change bill.Height="304" />
+                </WhileWindowSize>
+
+                <WhileWindowSize GreaterThan="550,1">
+                    <Change pager.Margin="30,0,0,16" />
+                    <Change mobileHeader.Visibility="Collapsed" />
+                    <DockPanel Alignment="Top" Height="82" Padding="27,0,21,0">
+                        <StackPanel Orientation="Horizontal" ItemSpacing="8" Dock="Right" Alignment="CenterRight">
+                            <Target ux:Name="previousCover" Clicked="{previousCover}">
+                                <Glyph Data="M0 0L0 0Z M15 5L8 12L15 19" />
+                                <Circle Width="41" Height="41" Color="#10101192" Alignment="Center" />
+                            </Target>
+                            <Target ux:Name="nextCover" Clicked="{nextCover}">
+                                <NextIcon />
+                                <Circle Width="41" Height="41" Color="#10101192" Alignment="Center" />
+                            </Target>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" ItemSpacing="9" Alignment="CenterLeft">
+                            <PinIcon Width="20" Height="20" />
+                            <Label Value="São Paulo    /    12 – 14 Mar 2027" Alignment="Center" Font="Bold" />
+                        </StackPanel>
+                    </DockPanel>
+                </WhileWindowSize>
+                <DockPanel ux:Name="mobileHeader" Alignment="Top" Height="72" Padding="19,0,11,0">
+                    <StackPanel Dock="Left" Orientation="Horizontal" Alignment="CenterLeft" ItemSpacing="1">
+                        <Wordmark Width="89" Height="27" />
+                        <Text Value="27" Color="Paper" Font="Bold" FontSize="13" Margin="0,0,0,10" />
+                    </StackPanel>
+                    <Target Dock="Right" ux:Name="openLab" Clicked="{lab}">
+                        <TuneIcon />
+                        <Circle Color="#111113A8" Width="39" Height="39" Alignment="Center" />
+                    </Target>
+                    <Press Dock="Right" ux:Name="openPass" Clicked="{pass}" Height="48" Alignment="CenterRight" Margin="0,0,4,0">
+                        <StackPanel Orientation="Horizontal" ItemSpacing="7" Padding="14,0" Alignment="Center">
+                            <PassIcon Width="19" Height="19" />
+                            <Label Value="My pass" FontSize="13" Alignment="Center" />
+                        </StackPanel>
+                        <Rectangle CornerRadius="22" Height="39" Color="#111113A8" />
+                    </Press>
+                </DockPanel>
+                <PageIndicator ux:Name="pager" Navigation="covers" Alignment="BottomLeft" Margin="20,0,0,12" ItemSpacing="5">
+                    <Rectangle ux:Template="Dot" ux:Name="dash" Height="3" Width="24" Color="#FFFFFF50" CornerRadius="2">
+                        <ActivatingAnimation>
+                            <Change dash.Color="Acid" />
+                        </ActivatingAnimation>
+                    </Rectangle>
+                </PageIndicator>
+
+                <PageControl ux:Name="covers" IsRouterOutlet="false" ActiveIndex="{deckIndex}" ClipToBounds="true">
+                    <Each Items="{deck}">
+                        <Page>
+                            <WhileWindowSize GreaterThan="550,1">
+                                <Change wordArt.Height="85" />
+                                <Change wordArt.Width="{largeWord}" />
+                                <Change nameplate.Margin="30,0,0,44" />
+                                <Change slotInfo.FontSize="17" />
+                                <Change hearSet.Width="75" />
+                                <Change hearSet.Height="75" />
+                                <Change hearSet.Margin="0,0,32,44" />
+                            </WhileWindowSize>
+                            <Press ux:Name="hearSet" Width="60" Height="60" Alignment="BottomRight" Margin="0,0,21,40" Clicked="{listen}">
+                                <WhileTrue Value="{sounding}"><PauseIcon Width="27" Height="27" Color="Night" /></WhileTrue>
+                                <WhileFalse Value="{sounding}"><PlayIcon Width="27" Height="27" Color="Night" /></WhileFalse>
+                                <Circle Color="Acid" />
+                            </Press>
+                            <Panel HitTestMode="LocalBounds" Clicked="{open}">
+                                <StackPanel ux:Name="nameplate" Alignment="BottomLeft" Margin="19,0,0,35" ItemSpacing="9">
+                                    <Path ux:Name="wordArt" Data="{word}" Width="{wordWidth}" Height="58" Color="Paper" StretchMode="Fill" Alignment="Left" FillRule="EvenOdd" />
+                                    <Label ux:Name="slotInfo" Value="{heroSlot}" Color="Paper" FontSize="14" />
+                                </StackPanel>
+                                <Rectangle>
+                                    <LinearGradient StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Offset="0" Color="#0505086B" />
+                                        <GradientStop Offset=".26" Color="#05050800" />
+                                        <GradientStop Offset=".51" Color="#10101100" />
+                                        <GradientStop Offset=".88" Color="#10101198" />
+                                        <GradientStop Offset="1" Color="Night" />
+                                    </LinearGradient>
+                                </Rectangle>
+                                <Image File="{cover}" StretchMode="UniformToFill" ContentAlignment="Top" />
+                            </Panel>
+                            <EnteringAnimation>
+                                <Scale Factor="1.06" />
+                            </EnteringAnimation>
+                        </Page>
+                    </Each>
+                </PageControl>
+            </Panel>
+            <DockPanel Height="59" Margin="20,4,15,0">
+                <Press Dock="Right" Clicked="{showLineup}" ux:Name="viewLineup">
+                    <StackPanel Orientation="Horizontal" ItemSpacing="6" Alignment="Center" Padding="4,0">
+                        <ActionText Value="View all" Alignment="Center" />
+                        <ArrowIcon Width="17" Height="17" Ink="Acid" />
+                    </StackPanel>
+                </Press>
+                <Heading Value="On the lineup" Alignment="CenterLeft" />
+            </DockPanel>
+            <ScrollView AllowedScrollDirections="Horizontal" ux:Name="sleeves">
+                <StackPanel Orientation="Horizontal" ItemSpacing="13" Padding="20,0,20,4">
+                    <Each Items="{picks}">
+                        <StackPanel ux:Name="coverTile" Width="132">
+                            <WhileWindowSize GreaterThan="600,1">
+                                <Change coverTile.Width="159" />
+                                <Change crop.Height="159" />
+                            </WhileWindowSize>
+                            <Panel ux:Name="crop" Height="132">
+                                <SaveSet Alignment="TopRight" />
+                                <Press Clicked="{open}">
+                                    <Portrait />
+                                </Press>
+                            </Panel>
+                            <Press Clicked="{open}" Height="55">
+                                <StackPanel ItemSpacing="2" Alignment="CenterLeft">
+                                    <Label Value="{name}" Font="Bold" />
+                                    <Meta Value="{genre}" />
+                                </StackPanel>
+                            </Press>
+                        </StackPanel>
+                    </Each>
+                </StackPanel>
+            </ScrollView>
+            <StackPanel Margin="20,22,20,30" ItemSpacing="16">
+                <Divider />
+                <DockPanel>
+                    <Target Dock="Right" Clicked="{showStudio}"><WaveIcon Ink="Acid" /></Target>
+                    <Heading Value="Festival radio" Alignment="CenterLeft" />
+                </DockPanel>
+                <Press Clicked="{showStudio}" Height="114" ClipToBounds="true">
+                    <StackPanel Alignment="CenterLeft" ItemSpacing="6" Margin="18,0">
+                        <Label FontSize="20" Font="Bold" Value="Open the studio" Color="Night" />
+                        <Meta Value="15 tracks  /  3 stages" Color="Night" />
+                    </StackPanel>
+                    <GraphicsView Width="189" Height="189" Alignment="CenterRight" Offset="70,0" HitTestMode="None">
+                        <Lacquer Warp=".89" Tint="#FF7644" />
+                    </GraphicsView>
+                    <Rectangle Layer="Background" Color="Acid" />
+                </Press>
+                <Press ux:Name="makePrint" Clicked="{printCover}" Height="73" Color="#C4A4FF" Padding="18,0">
+                    <DockPanel>
+                        <ArrowIcon Ink="Night" Dock="Right" />
+                        <StackPanel Alignment="CenterLeft" ItemSpacing="3">
+                            <Label Value="Make a poster" FontSize="18" Font="Bold" Color="Night" />
+                            <Meta Value="Mix inks and save a print" Color="Night" />
+                        </StackPanel>
+                    </DockPanel>
+                </Press>
+                <Meta Value="São Paulo   /   12 – 14 March 2027" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollView>
+</Page>

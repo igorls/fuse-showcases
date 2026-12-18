@@ -1,0 +1,61 @@
+<Panel ux:Class="StudioKit">
+    <Font File="../Assets/Fonts/CascadiaMono.ttf" ux:Global="Mono" />
+
+    <float4 ux:Global="Void" ux:Value="#0B0C0F" />
+    <float4 ux:Global="Chrome" ux:Value="#121318" />
+    <float4 ux:Global="Surface" ux:Value="#171920" />
+    <float4 ux:Global="Raised" ux:Value="#1E212B" />
+    <float4 ux:Global="Hairline" ux:Value="#262A36" />
+    <float4 ux:Global="Acid" ux:Value="#D7FF3F" />
+    <float4 ux:Global="Ink" ux:Value="#F4F5F8" />
+    <float4 ux:Global="Muted" ux:Value="#9CA3B4" />
+    <float4 ux:Global="Dim" ux:Value="#636A7B" />
+    <float4 ux:Global="Emerald" ux:Value="#34D399" />
+    <float4 ux:Global="Danger" ux:Value="#F87171" />
+
+    <Panel ux:Class="StudioBtn" HitTestMode="LocalBounds" Height="24" Padding="9,0">
+        <string ux:Property="Label" />
+        <bool ux:Property="Accent" />
+        <DesktopCursor Kind="Pointer" />
+        <Rectangle ux:Name="bg" Layer="Background" CornerRadius="5" Color="#1E212B">
+            <Stroke ux:Name="bd" Width="1" Color="#2C3140" />
+        </Rectangle>
+        <Text ux:Name="txt" Value="{ReadProperty Label}" Font="Medium" FontSize="11" Color="Ink" Alignment="Center" />
+        <WhileTrue Value="{ReadProperty Accent}">
+            <Change bg.Color="Acid" />
+            <Change bd.Color="Acid" />
+            <Change txt.Color="Void" />
+        </WhileTrue>
+        <WhileHovering>
+            <Change this.Opacity=".86" Duration=".07" />
+        </WhileHovering>
+        <WhilePressed>
+            <Scale Factor=".96" Duration=".05" />
+        </WhilePressed>
+    </Panel>
+
+    <RangeControl ux:Class="StudioSlider" HitTestMode="LocalBounds" Height="26" Focus.IsFocusable="false">
+        <DesktopCursor Kind="Pointer" />
+        <LinearRangeBehavior />
+        <Circle ux:Name="thumb" Width="12" Height="12" Color="Ink" Alignment="CenterLeft" Anchor="50%,50%">
+            <Stroke Width="1.5" Color="Void" />
+        </Circle>
+        <Panel Height="4" Alignment="VerticalCenter" ClipToBounds="true">
+            <Rectangle Layer="Background" Color="#252936" CornerRadius="2" />
+            <Rectangle ux:Name="fillTrack" Color="Acid" CornerRadius="2" Alignment="Left" Width="100%">
+                <Translation ux:Name="fillShift" X="-1" RelativeTo="ParentSize" />
+            </Rectangle>
+        </Panel>
+        <ProgressAnimation>
+            <Move Target="thumb" X="1" RelativeTo="ParentSize" />
+            <Move Target="fillTrack" X="1" RelativeTo="ParentSize" />
+        </ProgressAnimation>
+        <WhileHovering>
+            <Change thumb.Color="Acid" Duration=".08" />
+        </WhileHovering>
+        <WhilePressed>
+            <Scale Target="thumb" Factor="1.25" Duration=".08" />
+            <Change thumb.Color="Acid" Duration=".06" />
+        </WhilePressed>
+    </RangeControl>
+</Panel>

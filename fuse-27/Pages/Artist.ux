@@ -1,0 +1,71 @@
+<Page ux:Class="Artist" Color="Night">
+    <NavigatorSwipe How="Back" Direction="LeftEdge" />
+    <ScrollView ux:Name="story">
+        <StackPanel MaxWidth="670">
+            <With Data="{selected}">
+                <Panel Height="314" ux:Name="portraitFrame" ClipToBounds="true">
+                    <WhileWindowSize GreaterThan="420,740"><Change portraitFrame.Height="394" /></WhileWindowSize>
+                    <DockPanel Height="66" Alignment="Top" Padding="10,0">
+                        <Target Dock="Left" ux:Name="artistBack" Clicked="{back}">
+                            <BackIcon />
+                            <Circle Color="#101011BB" Width="39" Height="39" Alignment="Center" />
+                        </Target>
+                        <SaveSet Dock="Right" />
+                    </DockPanel>
+                    <StackPanel Alignment="BottomLeft" Margin="21,0,21,12" ItemSpacing="1">
+                        <Text Value="{name}" FontSize="47" Font="Bold" Color="Paper" />
+                        <Label Value="{origin}" FontSize="15" />
+                    </StackPanel>
+                    <Rectangle>
+                        <LinearGradient StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#10101130" />
+                            <GradientStop Offset=".4" Color="#10101100" />
+                            <GradientStop Offset=".83" Color="#1010119F" />
+                            <GradientStop Offset="1" Color="Night" />
+                        </LinearGradient>
+                    </Rectangle>
+                    <Panel ux:Name="artistPhoto" Width="100%" Height="width(portraitFrame)" Alignment="Top">
+                        <Portrait />
+                    </Panel>
+                    <ScrollingAnimation From="0" To="275">
+                        <Move Target="artistPhoto" Y="76" />
+                        <Scale Target="artistPhoto" Factor="1.12" />
+                    </ScrollingAnimation>
+                </Panel>
+                <StackPanel Padding="20,16,20,32" ItemSpacing="20">
+                    <DockPanel>
+                        <Press Dock="Right" Clicked="{locate}" Height="48" ux:Name="findStage">
+                            <StackPanel Orientation="Horizontal" Alignment="Center" ItemSpacing="6">
+                                <PinIcon Width="19" Height="19" Ink="{color}" />
+                                <Label Value="{stage}" Alignment="Center" />
+                                <NextIcon Width="16" Height="16" Ink="Haze" />
+                            </StackPanel>
+                        </Press>
+                        <StackPanel ItemSpacing="3" Alignment="CenterLeft">
+                            <Label Value="{fullDate}" Font="Bold" FontSize="18" />
+                            <Meta Value="{timeRange}" FontSize="15" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Primary ux:Name="planAction" Caption="{planLabel}" Clicked="{save}">
+                        <WhileTrue Value="{saved}"><Change planAction.Paint="Paper" Duration=".18" /></WhileTrue>
+                    </Primary>
+                    <DockPanel HitTestMode="LocalBounds" Clicked="{listen}" ux:Name="playSample">
+                        <Target Dock="Left" Margin="0,0,12,0" HitTestMode="None">
+                            <WhileFalse Value="{sounding}"><PlayIcon Color="Night" Width="20" Height="20" /></WhileFalse>
+                            <WhileTrue Value="{sounding}"><PauseIcon Color="Night" Width="20" Height="20" /></WhileTrue>
+                            <Circle Color="Paper" Width="42" Height="42" Alignment="Center" />
+                        </Target>
+                        <WaveIcon Dock="Right" Width="27" Height="27" Ink="Acid" />
+                        <StackPanel ItemSpacing="3" Alignment="CenterLeft">
+                            <Label Value="{song}" Font="Bold" />
+                            <Meta Value="{tempo}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Divider />
+                    <BodyCopy Value="{bio}" />
+                    <Secondary Caption="Make a poster" Clicked="{makePoster}" />
+                </StackPanel>
+            </With>
+        </StackPanel>
+    </ScrollView>
+</Page>

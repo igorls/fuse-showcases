@@ -1,0 +1,111 @@
+<DockPanel ux:Class="StudioTitleBar" Height="34" Color="Chrome">
+    <DesktopTitleBar ux:Name="windowBar" DragArea="dragStrip" InitialSize="1440,900" />
+    <Rectangle Dock="Bottom" Height="1" Color="Hairline" />
+
+    <!-- Right native Win11 caption controls + live FPS meter -->
+    <StackPanel Dock="Right" Orientation="Horizontal">
+        <Panel Margin="0,0,8,0" Alignment="VerticalCenter" Padding="8,3">
+            <Rectangle Layer="Background" CornerRadius="4" Color="#181A22">
+                <Stroke Width="1" Color="#272B38" />
+            </Rectangle>
+            <StackPanel Orientation="Horizontal" ItemSpacing="6" Alignment="Center">
+                <Circle Width="6" Height="6" Color="Emerald" Alignment="Center" />
+                <FrameMeter ux:Name="fpsMeter" Font="Mono" FontSize="10" Color="Muted" Alignment="Center" />
+            </StackPanel>
+        </Panel>
+
+        <StackPanel ux:Name="winCaptionBtns" Orientation="Horizontal" Visibility="Collapsed">
+        <Panel ux:Name="titleMinimize" Width="44" HitTestMode="LocalBounds">
+            <Rectangle ux:Name="minBg" Layer="Background" Color="#FFFFFF00" />
+            <Rectangle ux:Name="minGlyph" Width="10" Height="1.25" Color="Muted" Alignment="Center" />
+            <WhileHovering>
+                <Change minBg.Color="#FFFFFF14" Duration=".08" />
+                <Change minGlyph.Color="Ink" Duration=".08" />
+            </WhileHovering>
+            <WhilePressed><Change minBg.Color="#FFFFFF22" Duration=".05" /></WhilePressed>
+            <Clicked><WindowMinimize /></Clicked>
+        </Panel>
+
+        <Panel ux:Name="titleMaximize" Width="44" HitTestMode="LocalBounds">
+            <Rectangle ux:Name="maxBg" Layer="Background" Color="#FFFFFF00" />
+            <Rectangle ux:Name="maxGlyph" Width="9.5" Height="9.5" Alignment="Center">
+                <Stroke ux:Name="maxStroke" Width="1.2" Color="Muted" />
+            </Rectangle>
+            <Path ux:Name="restoreGlyph" Visibility="Collapsed" Width="10" Height="10" Extents="0,0,10,10" StretchMode="Uniform" Alignment="Center"
+                Data="M0 0L0 0Z M1 3H7V9H1Z M3 3V1H9V7H7">
+                <Stroke ux:Name="restoreStroke" Width="1.2" Color="Muted" LineJoin="Miter" LineJoinMiterLimit="4" />
+            </Path>
+            <WhileTrue Value="{ReadProperty windowBar.IsMaximized}">
+                <Change maxGlyph.Visibility="Collapsed" />
+                <Change restoreGlyph.Visibility="Visible" />
+            </WhileTrue>
+            <WhileHovering>
+                <Change maxBg.Color="#FFFFFF14" Duration=".08" />
+                <Change maxStroke.Color="Ink" Duration=".08" />
+                <Change restoreStroke.Color="Ink" Duration=".08" />
+            </WhileHovering>
+            <WhilePressed><Change maxBg.Color="#FFFFFF22" Duration=".05" /></WhilePressed>
+            <Clicked><WindowToggleMaximize /></Clicked>
+        </Panel>
+
+        <Panel ux:Name="titleClose" Width="44" HitTestMode="LocalBounds">
+            <Rectangle ux:Name="closeBg" Layer="Background" Color="#FFFFFF00" />
+            <Path Width="10" Height="10" Extents="0,0,10,10" StretchMode="Uniform" Alignment="Center"
+                Data="M0 0L0 0Z M1.4 1.4L8.6 8.6 M8.6 1.4L1.4 8.6">
+                <Stroke ux:Name="closeStroke" Width="1.25" Color="Muted" LineCap="Round" />
+            </Path>
+            <WhileHovering>
+                <Change closeBg.Color="#C42B1C" Duration=".08" />
+                <Change closeStroke.Color="Ink" Duration=".08" />
+            </WhileHovering>
+            <WhilePressed><Change closeBg.Color="#A82417" Duration=".05" /></WhilePressed>
+            <Clicked><WindowClose /></Clicked>
+        </Panel>
+        </StackPanel>
+        <WhileTrue Value="{= isDesktop() }">
+            <Change winCaptionBtns.Visibility="Visible" />
+        </WhileTrue>
+    </StackPanel>
+
+    <!-- Left Brand + Preset Pills + Studio Actions -->
+    <ScrollView Dock="Left" AllowedScrollDirections="Horizontal" SnapMinTransform="false" SnapMaxTransform="false">
+    <StackPanel Orientation="Horizontal" Alignment="CenterLeft" Margin="12,0,12,0" ItemSpacing="6">
+        <StackPanel Orientation="Horizontal" Alignment="Center" ItemSpacing="6" Margin="0,0,8,0">
+            <Path Width="12" Height="12" Extents="0,0,12,12" StretchMode="Uniform" Alignment="Center"
+                Data="M6 1L11.2 10.5H0.8Z" Color="Acid" />
+            <Text Value="PRISM" Font="Bold" FontSize="11.5" Color="Ink" Alignment="Center" />
+            <Text Value="GLSL" Font="Mono" FontSize="9.5" Color="Dim" Alignment="Center" />
+        </StackPanel>
+
+        <Rectangle Width="1" Height="14" Color="Hairline" Alignment="Center" Margin="0,0,4,0" />
+
+        <Each Items="{presets}">
+            <Panel HitTestMode="LocalBounds" Height="22" Padding="8,0" Alignment="Center" Clicked="{select}">
+                <DesktopCursor Kind="Pointer" />
+                <Rectangle ux:Name="pillBg" Layer="Background" CornerRadius="4" Color="#0000">
+                    <Stroke ux:Name="pillBd" Width="1" Color="#0000" />
+                </Rectangle>
+                <Text ux:Name="pillTxt" Value="{name}" Font="Medium" FontSize="10.5" Color="Muted" Alignment="Center" />
+                <WhileTrue Value="{active}">
+                    <Change pillBg.Color="#222634" />
+                    <Change pillBd.Color="#D7FF3F66" />
+                    <Change pillTxt.Color="Acid" />
+                </WhileTrue>
+                <WhileHovering>
+                    <Change pillTxt.Color="Ink" Duration=".07" />
+                </WhileHovering>
+            </Panel>
+        </Each>
+
+        <Rectangle Width="1" Height="14" Color="Hairline" Alignment="Center" Margin="4,0" />
+
+        <StudioBtn ux:Name="btnUndo" Label="Undo" Clicked="{undoGraph}" />
+        <StudioBtn ux:Name="btnRedo" Label="Redo" Clicked="{redoGraph}" />
+        <StudioBtn ux:Name="btnAddNode" Label="+ Node" Clicked="{togglePalette}" />
+        <StudioBtn ux:Name="btnExportPng" Label="Export 1080p" Accent="true" Clicked="{exportPng}" />
+    </StackPanel>
+    </ScrollView>
+
+    <!-- Draggable filler strip for moving/maximizing the Win11 window -->
+    <Panel ux:Name="dragStrip" HitTestMode="LocalBounds" />
+</DockPanel>

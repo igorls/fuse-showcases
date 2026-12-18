@@ -1,0 +1,117 @@
+<Page ux:Class="Studio" Color="Night">
+    <CueDeck Player="transport" Seek="seek" Clock="timer" Start="{cueStart}" Length="{cueLength}" Playing="{playing}" />
+    <ScrollView ux:Name="studioScroll" KeepFocusInView="false">
+        <StackPanel ux:Name="studioDeck" MaxWidth="960" Padding="20,12,20,36">
+            <DockPanel Height="52">
+                <Press Dock="Right" Clicked="{toggleScope}" Height="48" ux:Name="scopeMode">
+                    <StackPanel Orientation="Horizontal" Alignment="Center" ItemSpacing="7" Padding="6,0">
+                        <WaveIcon Width="18" Height="18" Ink="Acid" />
+                        <ActionText Value="{scopeAction}" Alignment="Center" />
+                    </StackPanel>
+                </Press>
+                <PageTitle Value="Studio" Alignment="CenterLeft" />
+            </DockPanel>
+            <Grid ux:Name="mixer" Columns="1*" Rows="Auto,Auto">
+                <WhileWindowSize GreaterThan="600,1">
+                    <Change mixer.Columns="1*,1.05*" />
+                    <Change mixer.Rows="Auto" />
+                    <Change mixer.CellSpacing="24" />
+                </WhileWindowSize>
+                <Panel ux:Name="platter" Height="244" Margin="0,5,0,9" HitTestMode="LocalBoundsAndChildren">
+                    <WhileWindowSize GreaterThan="385,770"><Change platter.Height="316" /></WhileWindowSize>
+                    <Circle StrokeWidth="1" StrokeColor="#FFFFFF35" ux:Name="ring" Width="100" Height="100" Alignment="Center" />
+                    <Video ux:Name="transport" Width="66" Height="66" File="{sample}" AutoPlay="false" IsLooping="true"
+                        Alignment="Center" Volume="{gain}" StretchMode="UniformToFill" HitTestMode="None">
+                        <!-- Replay through IPlayback after the master is ready. An automatic
+                             decoder restart alone does not raise Fuse's WhilePlaying trigger. -->
+                        <WhileTrue Value="{playing}">
+                            <Play />
+                            <WhileLoading Invert="true"><Play /></WhileLoading>
+                        </WhileTrue>
+                        <WhileFalse Value="{playing}"><Pause /></WhileFalse>
+                        <WhileFailed><Callback Handler="{onMediaError}" /></WhileFailed>
+                        <WhileLoading><Change signal.Value="Loading…" /></WhileLoading>
+                        <WhilePlaying><Change signal.Value="Playing" /></WhilePlaying>
+                    </Video>
+                    <Circle ux:Name="hub" Width="98" Height="98" Color="#000000" Alignment="Center" />
+                    <GraphicsView HitTestMode="None">
+                        <Lacquer ux:Name="disc" Running="{spinning}" Warp="{warp}" Tempo="{tempo}" Tint="{grooveColor}" />
+                    </GraphicsView>
+                    <SwipeGesture ux:Name="skipLeft" Direction="Left" Type="Simple" Length="90" />
+                    <SwipeGesture ux:Name="skipRight" Direction="Right" Type="Simple" Length="90" />
+                    <SwipingAnimation Source="skipLeft"><Rotate Target="disc" Degrees="-64" /></SwipingAnimation>
+                    <SwipingAnimation Source="skipRight"><Rotate Target="disc" Degrees="64" /></SwipingAnimation>
+                    <Swiped Source="skipLeft"><Callback Handler="{next}" /></Swiped>
+                    <Swiped Source="skipRight"><Callback Handler="{previous}" /></Swiped>
+                    <WhileTrue Value="{scope}">
+                        <Change disc.Opacity="0" Duration=".2" />
+                        <Scale Target="transport" Factor="3.42424" Duration=".22" Easing="CubicOut" />
+                        <Change ring.Opacity="0" />
+                    </WhileTrue>
+                </Panel>
+                <StackPanel Alignment="VerticalCenter">
+                    <With Data="{track}">
+                        <DockPanel>
+                            <SaveSet Dock="Right" Alignment="Center" />
+                            <Press Clicked="{open}">
+                                <StackPanel ItemSpacing="3">
+                                    <Heading Value="{song}" FontSize="23" />
+                                    <StackPanel Orientation="Horizontal" ItemSpacing="8">
+                                        <Meta Value="{name}" FontSize="14" Color="Paper" />
+                                        <Meta Value="/" />
+                                        <Meta Value="{tempo}" FontSize="14" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Press>
+                        </DockPanel>
+                    </With>
+                    <Fader ux:Name="seek" Margin="6,0" Height="35" />
+                    <DockPanel>
+                        <Meta ux:Name="signal" Dock="Right" Value="Paused" />
+                        <PlayClock ux:Name="timer" Color="Haze" FontSize="13" />
+                    </DockPanel>
+                    <WhileTrue Value="{mediaError}">
+                        <Label Color="#FF987A" Value="Playback unavailable. Check the media bundle." TextWrapping="Wrap" Margin="0,8" />
+                    </WhileTrue>
+                    <StackPanel Orientation="Horizontal" Alignment="Center" ItemSpacing="22" Margin="0,0,0,10">
+                        <Target Clicked="{previous}" Alignment="Center" ux:Name="previousTrack"><PrevIcon Width="25" Height="25" /></Target>
+                        <Press Width="66" Height="66" Clicked="{toggle}" ux:Name="playPause">
+                            <WhileTrue Value="{playing}"><PauseIcon Width="28" Height="28" Color="Night" /></WhileTrue>
+                            <WhileFalse Value="{playing}"><PlayIcon Width="28" Height="28" Color="Night" /></WhileFalse>
+                            <Circle Color="Acid" />
+                        </Press>
+                        <Target Clicked="{next}" Alignment="Center" ux:Name="nextTrack"><SkipIcon Width="25" Height="25" /></Target>
+                    </StackPanel>
+                    <DockPanel>
+                        <Meta Dock="Left" Value="Volume" Width="67" Alignment="CenterLeft" />
+                        <Label Dock="Right" Width="48" Value="{gainText}" FontSize="13" TextAlignment="Right" Alignment="CenterRight" />
+                        <Fader ux:Name="volume" Value="{gain}" />
+                    </DockPanel>
+                    <DockPanel>
+                        <Meta Dock="Left" Value="Warp" Width="67" Alignment="CenterLeft" />
+                        <Label Dock="Right" Width="48" Value="{warpText}" FontSize="13" TextAlignment="Right" Alignment="CenterRight" />
+                        <Fader ux:Name="bend" Value="{warp}" />
+                    </DockPanel>
+                </StackPanel>
+            </Grid>
+            <Secondary Caption="Launch light show" Clicked="{openLights}" Margin="0,13,0,0" />
+            <Divider Margin="0,18" />
+            <Heading Value="All tracks" Margin="0,4,0,11" />
+            <Each Items="{allActs}">
+                <DockPanel Height="64">
+                    <Target Dock="Right" Clicked="{listen}">
+                        <WhileTrue Value="{sounding}"><PauseIcon Color="Acid" /></WhileTrue>
+                        <WhileFalse Value="{sounding}"><PlayIcon /></WhileFalse>
+                    </Target>
+                    <DockPanel HitTestMode="LocalBounds" Clicked="{open}">
+                        <Portrait Dock="Left" Width="46" Height="46" Alignment="Center" Margin="0,0,12,0" />
+                        <StackPanel Alignment="CenterLeft" ItemSpacing="3">
+                            <Label Value="{song}" />
+                            <Meta Value="{byline}" />
+                        </StackPanel>
+                    </DockPanel>
+                </DockPanel>
+            </Each>
+        </StackPanel>
+    </ScrollView>
+</Page>

@@ -1,0 +1,71 @@
+<DockPanel ux:Class="TitleBar" Height="34" Background="#131315">
+    <DesktopTitleBar ux:Name="windowBar" DragArea="dragStrip" />
+    <Rectangle Dock="Bottom" Height="1" Color="#242428" />
+
+    <StackPanel Dock="Right" Orientation="Horizontal">
+        <Panel ux:Name="titleMinimize" Width="44" HitTestMode="LocalBounds">
+            <Rectangle ux:Name="minBg" Layer="Background" Color="#FFFFFF00" />
+            <Rectangle ux:Name="minGlyph" Width="10" Height="1.25" Color="Haze" Alignment="Center" />
+            <WhileHovering>
+                <Change minBg.Color="#FFFFFF14" Duration=".08" />
+                <Change minGlyph.Color="Paper" Duration=".08" />
+            </WhileHovering>
+            <WhilePressed>
+                <Change minBg.Color="#FFFFFF22" Duration=".05" />
+            </WhilePressed>
+            <Clicked><WindowMinimize /></Clicked>
+        </Panel>
+
+        <Panel ux:Name="titleMaximize" Width="44" HitTestMode="LocalBounds">
+            <Rectangle ux:Name="maxBg" Layer="Background" Color="#FFFFFF00" />
+            <Rectangle ux:Name="maxGlyph" Width="9.5" Height="9.5" Alignment="Center">
+                <Stroke ux:Name="maxStroke" Width="1.2" Color="Haze" />
+            </Rectangle>
+            <Path ux:Name="restoreGlyph" Visibility="Collapsed" Width="10" Height="10" Extents="0,0,10,10" StretchMode="Uniform" Alignment="Center"
+                Data="M0 0L0 0Z M1 3H7V9H1Z M3 3V1H9V7H7">
+                <Stroke ux:Name="restoreStroke" Width="1.2" Color="Haze" LineJoin="Miter" LineJoinMiterLimit="4" />
+            </Path>
+            <WhileTrue Value="{ReadProperty windowBar.IsMaximized}">
+                <Change maxGlyph.Visibility="Collapsed" />
+                <Change restoreGlyph.Visibility="Visible" />
+            </WhileTrue>
+            <WhileHovering>
+                <Change maxBg.Color="#FFFFFF14" Duration=".08" />
+                <Change maxStroke.Color="Paper" Duration=".08" />
+                <Change restoreStroke.Color="Paper" Duration=".08" />
+            </WhileHovering>
+            <WhilePressed>
+                <Change maxBg.Color="#FFFFFF22" Duration=".05" />
+            </WhilePressed>
+            <Clicked><WindowToggleMaximize /></Clicked>
+        </Panel>
+
+        <Panel ux:Name="titleClose" Width="44" HitTestMode="LocalBounds">
+            <Rectangle ux:Name="closeBg" Layer="Background" Color="#FFFFFF00" />
+            <Path Width="10" Height="10" Extents="0,0,10,10" StretchMode="Uniform" Alignment="Center"
+                Data="M0 0L0 0Z M1.4 1.4L8.6 8.6 M8.6 1.4L1.4 8.6">
+                <Stroke ux:Name="closeStroke" Width="1.25" Color="Haze" LineCap="Round" />
+            </Path>
+            <WhileHovering>
+                <Change closeBg.Color="#C42B1C" Duration=".08" />
+                <Change closeStroke.Color="Paper" Duration=".08" />
+            </WhileHovering>
+            <WhilePressed>
+                <Change closeBg.Color="#A82417" Duration=".05" />
+            </WhilePressed>
+            <Clicked><WindowClose /></Clicked>
+        </Panel>
+    </StackPanel>
+
+    <Panel ux:Name="dragStrip" HitTestMode="LocalBounds">
+        <StackPanel Orientation="Horizontal" Alignment="CenterLeft" Margin="13,0,0,0" ItemSpacing="5">
+            <Rectangle Width="6" Height="6" Color="Acid" Alignment="Center" />
+            <Text Value="FUSE" Font="Bold" FontSize="11" Color="Paper" Alignment="Center" Margin="3,0,0,0" />
+            <Text Value="/ 27" Font="Medium" FontSize="11" Color="Haze" Alignment="Center" />
+            <Text ux:Name="titleCity" Value="·  SÃO PAULO" Font="Medium" FontSize="11" Color="#727278" Alignment="Center" Margin="4,0,0,0" Visibility="Collapsed" />
+        </StackPanel>
+        <WhileWindowSize GreaterThan="560,1">
+            <Change titleCity.Visibility="Visible" />
+        </WhileWindowSize>
+    </Panel>
+</DockPanel>

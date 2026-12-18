@@ -1,0 +1,22 @@
+<Panel ux:Class="MiniPlayer" Height="56" Color="#252527">
+    <DockPanel Padding="12,0,4,0">
+        <Target Dock="Right" Clicked="{stop}" ux:Name="closePlayer"><CloseIcon Width="18" Height="18" /></Target>
+        <Target Dock="Right" Clicked="{next}" ux:Name="miniNext"><SkipIcon Width="18" Height="18" /></Target>
+        <Target Dock="Right" Clicked="{toggle}" ux:Name="miniPause">
+            <WhileTrue Value="{playing}"><PauseIcon Color="Acid" /></WhileTrue>
+            <WhileFalse Value="{playing}"><PlayIcon Color="Acid" /></WhileFalse>
+        </Target>
+        <DockPanel HitTestMode="LocalBounds" Clicked="{showStudio}">
+            <With Data="{track}">
+                <Portrait Dock="Left" Alignment="CenterLeft" Width="38" Height="38" Margin="0,0,11,0" />
+                <StackPanel Alignment="CenterLeft" ItemSpacing="2">
+                    <Label Value="{song}" FontSize="14" />
+                    <Meta Value="{name}" FontSize="12" />
+                </StackPanel>
+            </With>
+        </DockPanel>
+    </DockPanel>
+    <WhileTrue Value="{mediaError}">
+        <Text Value="Playback failed" Color="#FF9C86" FontSize="12" Alignment="BottomLeft" />
+    </WhileTrue>
+</Panel>

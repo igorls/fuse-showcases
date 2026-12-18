@@ -1,0 +1,66 @@
+<Page ux:Class="Lights" Color="#08090B">
+    <DockPanel>
+        <DockPanel Dock="Top" Height="60" Padding="7,0">
+            <Target Dock="Left" Clicked="{back}" ux:Name="lightsBack"><BackIcon /></Target>
+            <Target Dock="Right" Clicked="{freezeField}" ux:Name="freeze">
+                <WhileTrue Value="{fieldRunning}"><PauseIcon /></WhileTrue>
+                <WhileFalse Value="{fieldRunning}"><PlayIcon /></WhileFalse>
+            </Target>
+            <Target Dock="Right" Clicked="{expandField}" ux:Name="enlarge">
+                <WhileFalse Value="{immersive}">
+                    <Glyph Data="M0 0L0 0Z M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14" />
+                </WhileFalse>
+                <WhileTrue Value="{immersive}">
+                    <Glyph Data="M0 0L0 0Z M3 9H9V3M15 3V9H21M21 15H15V21M9 21V15H3" />
+                </WhileTrue>
+            </Target>
+            <FrameMeter Color="Acid" FontSize="14" Font="Medium" Alignment="Center" />
+        </DockPanel>
+        <Grid ux:Name="scene" Columns="1*" Rows="1*,Auto">
+            <WhileWindowSize LessThan="9999,490">
+                <WhileFalse Value="{immersive}">
+                    <Change scene.Columns="1*,320" />
+                    <Change scene.Rows="1*" />
+                    <Change fieldTools.ItemSpacing="3" />
+                    <Change fieldTools.Padding="10,0,18,4" />
+                </WhileFalse>
+            </WhileWindowSize>
+            <WhileTrue Value="{immersive}"><Change fieldTools.Visibility="Collapsed" /></WhileTrue>
+            <Panel Color="#08090B" ClipToBounds="true">
+                <GraphicsView Color="#08090B">
+                    <LightField ux:Name="field" Running="{fieldRunning}" Count="{pointCount}" Form="{form}" Tension="{tension}" Speed="{speed}" Tone="{ink}" HitTestMode="LocalBounds" />
+                </GraphicsView>
+            </Panel>
+            <StackPanel ux:Name="fieldTools" Alignment="VerticalCenter" Padding="18,0,18,15" ItemSpacing="7" MaxWidth="620">
+                <DockPanel Height="48">
+                    <Target Dock="Right" Clicked="{toggle}" ux:Name="lightsMusic">
+                        <WhileFalse Value="{playing}"><PlayIcon Color="Acid" /></WhileFalse>
+                        <WhileTrue Value="{playing}"><PauseIcon Color="Acid" /></WhileTrue>
+                    </Target>
+                    <Target Dock="Right" Clicked="{next}"><SkipIcon Width="17" Height="17" /></Target>
+                    <StackPanel Alignment="CenterLeft" ItemSpacing="3">
+                        <With Data="{track}">
+                            <Label Value="{song}" Font="Bold" />
+                            <Meta Value="{byline}" FontSize="12" />
+                        </With>
+                    </StackPanel>
+                </DockPanel>
+                <Grid Columns="1*,1*,1*" CellSpacing="8" Height="45">
+                    <Each Items="{forms}"><Choice /></Each>
+                </Grid>
+                <DockPanel>
+                    <Meta Value="Twist" Dock="Left" Width="63" Alignment="CenterLeft" />
+                    <Fader Value="{tension}" Margin="0,0,8,0" ux:Name="twist" />
+                </DockPanel>
+                <DockPanel>
+                    <Meta Value="Speed" Dock="Left" Width="63" Alignment="CenterLeft" />
+                    <Fader Value="{speed}" Margin="0,0,8,0" ux:Name="speed" />
+                </DockPanel>
+                <Grid ColumnCount="4" RowCount="1" CellSpacing="6" Height="43">
+                    <Each Items="{levels}"><Choice /></Each>
+                </Grid>
+                <Meta Value="{fieldCountLabel}" TextAlignment="Center" FontSize="12" />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Page>

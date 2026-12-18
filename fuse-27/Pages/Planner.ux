@@ -1,0 +1,90 @@
+<Page ux:Class="Planner" Color="Night">
+    <ScrollView ux:Name="itinerary">
+        <StackPanel Padding="20,16,20,35" MaxWidth="640">
+            <DockPanel>
+                <Target Dock="Right" Clicked="{pass}" ux:Name="planPass"><PassIcon /></Target>
+                <PageTitle Value="My plan" Alignment="CenterLeft" />
+            </DockPanel>
+            <WhileTrue Value="{storageFailure}">
+                <BodyCopy Color="#FFAB95" Value="Local storage is unavailable. Changes will last for this session." />
+            </WhileTrue>
+            <WhileFalse Value="{hasPlan}">
+                <StackPanel ItemSpacing="15" Margin="0,22">
+                    <Panel Height="136" ClipToBounds="true">
+                        <Circle Color="Night" Alignment="Center" Width="76" Height="76">
+                            <PlusIcon Ink="Acid" Width="32" Height="32" />
+                        </Circle>
+                        <GraphicsView Alignment="Center" Width="222" Height="222" HitTestMode="None">
+                            <Lacquer Warp=".9" Tint="#BFA1FF" />
+                        </GraphicsView>
+                    </Panel>
+                    <Heading Value="Make a weekend of it" TextAlignment="Center" Margin="0,10,0,0" />
+                    <BodyCopy Value="Tap + on a set to save it here. We’ll flag clashes and work out the walk between stages." TextAlignment="Center" />
+                    <Primary Clicked="{showLineup}" Caption="Browse lineup" Margin="0,8,0,0" />
+                    <Secondary ux:Name="tryWeekend" Clicked="{loadSample}" Caption="Try a sample weekend" />
+                </StackPanel>
+            </WhileFalse>
+            <WhileTrue Value="{hasPlan}">
+                <Label Value="{total}" Color="Acid" Margin="0,3,0,0" />
+                <Each Items="{groups}">
+                    <StackPanel Margin="0,29,0,6">
+                        <DockPanel Margin="0,0,0,13">
+                            <Meta Dock="Right" Value="{date}" Alignment="CenterRight" FontSize="14" />
+                            <Heading Value="{title}" />
+                        </DockPanel>
+                        <Divider />
+                        <Each Items="{rows}">
+                            <StackPanel>
+                                <Press Height="43" Clicked="{route}" ux:Name="walkRoute">
+                                    <StackPanel Orientation="Horizontal" ItemSpacing="8" Alignment="CenterLeft">
+                                        <PinIcon Width="16" Height="16" Ink="Acid" />
+                                        <Meta Value="{walkLabel}" Alignment="Center" />
+                                        <ArrowIcon Width="15" Height="15" Ink="Haze" />
+                                    </StackPanel>
+                                </Press>
+                                <WhileTrue Value="{rush}">
+                                    <Meta Value="{leaveTime}" TextWrapping="Wrap" Color="#FFB499" />
+                                </WhileTrue>
+                                <With Data="{item}">
+                                    <Panel Height="81" ClipToBounds="true">
+                                        <SwipeGesture ux:Name="removeSwipe" Direction="Left" Type="Simple" Length="104" />
+                                        <SwipingAnimation Source="removeSwipe">
+                                            <Move Target="row" X="-104" />
+                                        </SwipingAnimation>
+                                        <Swiped Source="removeSwipe"><Callback Handler="{save}" /></Swiped>
+                                        <DockPanel ux:Name="row" Color="Night">
+                                            <SaveSet Dock="Right" Alignment="CenterRight" />
+                                            <DockPanel Clicked="{open}" HitTestMode="LocalBounds">
+                                                <Portrait Dock="Left" Alignment="CenterLeft" Width="61" Height="61" Margin="0,0,14,0" />
+                                                <StackPanel ItemSpacing="4" Alignment="CenterLeft">
+                                                    <Label Value="{name}" FontSize="18" Font="Bold" />
+                                                    <StackPanel Orientation="Horizontal" ItemSpacing="8">
+                                                        <Meta Value="{timeRange}" FontSize="13" Color="Paper" />
+                                                        <Meta Value="{stage}" FontSize="13" Color="{color}" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </DockPanel>
+                                        <Rectangle Color="#722B24" Width="104" Alignment="Right">
+                                            <Label Value="Remove" FontSize="14" Alignment="Center" />
+                                        </Rectangle>
+                                    </Panel>
+                                </With>
+                                <Divider Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Each>
+                    </StackPanel>
+                </Each>
+                <Primary Caption="Add more sets" Clicked="{showLineup}" Margin="0,18,0,10" />
+                <Secondary Caption="See the timeline" Clicked="{openTimeline}" Margin="0,0,0,10" />
+                <Secondary Caption="Export calendar (.ics)" Clicked="{exportPlan}" />
+                <WhileTrue Value="{exported}">
+                    <Meta Value="{exportMessage}" TextWrapping="Wrap" Margin="0,12,0,0" />
+                </WhileTrue>
+                <Press Height="48" Margin="0,8,0,0" Clicked="{clearPlan}">
+                    <Label Value="Clear plan" Color="#FFAC9A" Alignment="Center" FontSize="14" />
+                </Press>
+            </WhileTrue>
+        </StackPanel>
+    </ScrollView>
+</Page>

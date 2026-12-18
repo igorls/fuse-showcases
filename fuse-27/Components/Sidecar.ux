@@ -1,0 +1,84 @@
+<DockPanel ux:Class="Sidecar" Color="#19191B" Width="318">
+    <Rectangle Dock="Left" Width="1" Color="Rule" />
+    <WhileWindowSize GreaterThan="1410,1"><Change this.Width="365" /></WhileWindowSize>
+    <ScrollView>
+        <StackPanel Padding="20,23,20,28" ItemSpacing="20">
+            <Press Clicked="{pass}" Height="137" ux:Name="quickPass" ClipToBounds="true">
+                <DockPanel Padding="16,15">
+                    <DockPanel Dock="Top">
+                        <PassIcon Dock="Right" Ink="Night" />
+                        <Wordmark Ink="Night" Width="85" Height="27" Alignment="Left" />
+                    </DockPanel>
+                    <StackPanel Alignment="BottomLeft" ItemSpacing="4">
+                        <Meta Value="WEEKEND PASS" Color="Night" FontSize="11" Font="Bold" />
+                        <Label Value="{guest}" TextWrapping="Wrap" Color="Night" FontSize="18" Font="Bold" />
+                    </StackPanel>
+                </DockPanel>
+                <GraphicsView Width="143" Height="143" Alignment="BottomRight" Offset="61,43" HitTestMode="None">
+                    <Lacquer Tint="{ink}" Warp=".65" />
+                </GraphicsView>
+                <Rectangle Color="{ink}" CornerRadius="14" />
+            </Press>
+            <StackPanel ItemSpacing="8">
+                <DockPanel Height="39">
+                    <Press Dock="Right" Clicked="{showStudio}"><WaveIcon Ink="Acid" /></Press>
+                    <Heading Value="Studio" Alignment="CenterLeft" FontSize="21" />
+                </DockPanel>
+                <With Data="{track}">
+                    <DockPanel HitTestMode="LocalBounds" Clicked="{showStudio}" Height="65">
+                        <Portrait Dock="Left" Width="58" Height="58" Alignment="CenterLeft" Margin="0,0,14,0" />
+                        <StackPanel ItemSpacing="4" Alignment="CenterLeft">
+                            <Label Value="{song}" Font="Bold" FontSize="18" />
+                            <Meta Value="{byline}" />
+                        </StackPanel>
+                    </DockPanel>
+                </With>
+                <StackPanel Orientation="Horizontal" ItemSpacing="16" Alignment="Center" Margin="0,6">
+                    <Target Clicked="{previous}"><PrevIcon Width="21" Height="21" /></Target>
+                    <Target Clicked="{toggle}" ux:Name="quickPlay">
+                        <WhileTrue Value="{playing}"><PauseIcon Color="Night" /></WhileTrue>
+                        <WhileFalse Value="{playing}"><PlayIcon Color="Night" /></WhileFalse>
+                        <Circle Color="Acid" />
+                    </Target>
+                    <Target Clicked="{next}"><SkipIcon Width="21" Height="21" /></Target>
+                </StackPanel>
+            </StackPanel>
+            <Divider />
+            <StackPanel>
+                <DockPanel Height="38">
+                    <Press Dock="Right" Width="46" Clicked="{showPlan}"><ArrowIcon Ink="Acid" Width="20" Height="20" /></Press>
+                    <Heading Value="My plan" Alignment="CenterLeft" FontSize="21" />
+                </DockPanel>
+                <WhileFalse Value="{hasPlan}">
+                    <BodyCopy Value="Save sets with + to build your weekend." FontSize="15" LineSpacing="3" Margin="0,10,0,14" />
+                    <Secondary Caption="Browse lineup" Clicked="{showLineup}" />
+                </WhileFalse>
+                <WhileTrue Value="{hasPlan}">
+                    <Meta Value="{total}" Margin="0,0,0,12" Color="Acid" />
+                    <Each Items="{savedSets}">
+                        <DockPanel Height="63">
+                            <Target Dock="Right" Clicked="{locate}">
+                                <PinIcon Ink="{color}" Width="19" Height="19" />
+                            </Target>
+                            <DockPanel HitTestMode="LocalBounds" Clicked="{open}">
+                                <Portrait Dock="Left" Width="45" Height="45" Margin="0,0,12,0" Alignment="CenterLeft" />
+                                <StackPanel ItemSpacing="4" Alignment="CenterLeft">
+                                    <Label Value="{name}" />
+                                    <Meta Value="{slot}" FontSize="12" />
+                                </StackPanel>
+                            </DockPanel>
+                        </DockPanel>
+                    </Each>
+                </WhileTrue>
+            </StackPanel>
+            <Divider />
+            <Press Height="47" Clicked="{lab}" ux:Name="desktopLab">
+                <DockPanel>
+                    <TuneIcon Dock="Left" Width="21" Height="21" Ink="Haze" Margin="0,0,11,0" />
+                    <NextIcon Dock="Right" Width="16" Height="16" Ink="Haze" />
+                    <Label Value="Fuse lab" Alignment="CenterLeft" FontSize="15" />
+                </DockPanel>
+            </Press>
+        </StackPanel>
+    </ScrollView>
+</DockPanel>

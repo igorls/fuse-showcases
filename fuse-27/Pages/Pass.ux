@@ -1,0 +1,102 @@
+<Page ux:Class="PassPage" Color="Night">
+    <NavigatorSwipe How="Back" Direction="LeftEdge" />
+    <DockPanel>
+        <TopBar Dock="Top" Caption="My pass" />
+        <ScrollView>
+            <StackPanel Margin="20,2,20,32" MaxWidth="438" ItemSpacing="16">
+                <WhileFalse Value="{editing}">
+                    <Viewport Perspective="920" Height="354" ClipToBounds="false">
+                        <Panel ux:Name="ticket" HitTestMode="LocalBoundsAndChildren" Clicked="{turn}">
+                            <Panel ux:Name="face">
+                                <Panel Height="242" Alignment="Top" ClipToBounds="true">
+                                    <StackPanel Alignment="TopLeft" Margin="18,18" ItemSpacing="11">
+                                        <Wordmark Ink="Night" Width="138" Height="42" />
+                                        <Label Value="São Paulo" Color="Night" Font="Bold" FontSize="19" />
+                                    </StackPanel>
+                                    <StackPanel Alignment="BottomLeft" Margin="18,0,0,21" ItemSpacing="4">
+                                        <Text Value="WEEKEND" Font="Black" Color="Night" FontSize="30" />
+                                        <Label Value="12 – 14 MAR 2027" FontSize="15" Font="Bold" Color="Night" />
+                                    </StackPanel>
+                                    <Panel Width="228" Height="228" Alignment="CenterRight" Offset="92,5">
+                                        <Circle Color="{ink}" Width="70" Height="70" Alignment="Center" />
+                                        <GraphicsView HitTestMode="None">
+                                            <Lacquer Warp=".81" Tint="{ink}" />
+                                        </GraphicsView>
+                                    </Panel>
+                                </Panel>
+                                <Panel Y="236" Height="25">
+                                    <Circle Color="Night" Width="24" Height="24" Alignment="CenterLeft" Offset="-12,0" />
+                                    <Circle Color="Night" Width="24" Height="24" Alignment="CenterRight" Offset="12,0" />
+                                    <Path Data="M0 0H6 M10 0H16 M20 0H26 M30 0H36 M40 0H46 M50 0H56 M60 0H66 M70 0H76 M80 0H86 M90 0H96 M100 0H106 M110 0H116 M120 0H126 M130 0H136 M140 0H146 M150 0H156 M160 0H166 M170 0H176 M180 0H186 M190 0H196 M200 0H206 M210 0H216 M220 0H226 M230 0H236 M240 0H246 M250 0H256 M260 0H266 M270 0H276" StretchMode="Fill" Height="1" Margin="16,0" StrokeColor="#1010118A" StrokeWidth="1" Alignment="VerticalCenter" />
+                                </Panel>
+                                <DockPanel Alignment="Bottom" Height="101" Padding="18,11">
+                                    <StackPanel Dock="Right" Alignment="CenterRight" ItemSpacing="3">
+                                        <Meta Value="PASS NO." FontSize="11" Color="Night" TextAlignment="Right" />
+                                        <Label Value="{passNumber}" FontSize="14" Font="Bold" Color="Night" TextAlignment="Right" />
+                                    </StackPanel>
+                                    <StackPanel Alignment="CenterLeft" ItemSpacing="3" Margin="0,0,9,0">
+                                        <Meta Value="PASS HOLDER" FontSize="11" Color="Night" />
+                                        <Label FontSize="19" Font="Bold" Value="{guest}" Color="Night" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </DockPanel>
+                                <Rectangle Layer="Background" Color="{ink}" CornerRadius="19" />
+                            </Panel>
+                            <Panel ux:Name="reverseSide" Opacity="0">
+                                <Rotation DegreesY="180" />
+                                <StackPanel Alignment="VerticalCenter" Padding="22,0" ItemSpacing="10">
+                                    <Wordmark Width="107" Height="34" Alignment="Center" Ink="Night" />
+                                    <Label Value="{guest}" Color="Night" Alignment="Center" Font="Bold" FontSize="20" TextWrapping="Wrap" TextAlignment="Center" />
+                                    <Meta Value="{total}" Alignment="Center" Color="Night" />
+                                    <Path Data="{barcode}" Height="78" StretchMode="Fill" Color="Night" Margin="9,12,9,3" />
+                                    <Label Value="{passNumber}" Alignment="Center" Font="Bold" Color="Night" />
+                                    <Meta Value="Demo pass · No admission" Color="Night" Alignment="Center" />
+                                </StackPanel>
+                                <Rectangle Layer="Background" Color="Paper" CornerRadius="19" />
+                            </Panel>
+                            <WhileTrue Value="{flip}">
+                                <Rotate Target="ticket" DegreesY="180" Duration="{faceTime}" Easing="CubicInOut" />
+                                <Change face.Opacity="0" Delay="{halfTime}" DelayBack="{halfTime}" />
+                                <Change reverseSide.Opacity="1" Delay="{halfTime}" DelayBack="{halfTime}" />
+                            </WhileTrue>
+                        </Panel>
+                    </Viewport>
+                    <Grid Columns="1*,1*" CellSpacing="10">
+                        <Secondary Caption="Flip pass" Clicked="{turn}" />
+                        <Primary Caption="Customize" Clicked="{editPass}" />
+                    </Grid>
+                    <Meta Value="A fictional event built with Fuse Open. This demo pass is stored on this device." TextWrapping="Wrap" LineSpacing="3" TextAlignment="Center" Margin="10,0" />
+                </WhileFalse>
+                <WhileTrue Value="{editing}">
+                    <StackPanel ItemSpacing="15">
+                        <Panel Height="111">
+                            <StackPanel Alignment="CenterLeft" Margin="17,0" ItemSpacing="9">
+                                <Wordmark Width="83" Height="25" Ink="Night" />
+                                <Label Color="Night" Font="Bold" Value="{draft}" FontSize="20" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Rectangle Layer="Background" Color="{swatch}" CornerRadius="15" />
+                        </Panel>
+                        <Label Value="Name on pass" />
+                        <Panel Height="52">
+                            <TextInput ux:Name="holder" Value="{draft}" FontSize="17" TextColor="Paper" PlaceholderText="Your name" PlaceholderColor="Haze" CaretColor="Acid" Alignment="VerticalCenter" Margin="14,0" MaxLength="24" />
+                            <Rectangle Layer="Background" CornerRadius="12" Color="Surface" />
+                        </Panel>
+                        <WhileTrue Value="{errorName}"><Meta Value="Enter a name of 1 to 24 characters." Color="#FFAD97" /></WhileTrue>
+                        <Label Value="Pass color" />
+                        <Grid ColumnCount="5" RowCount="1" Height="49">
+                            <Each Items="{swatches}">
+                                <Press Clicked="{use}">
+                                    <WhileTrue Value="{chosen}"><TickIcon Weight="2.5" Ink="Night" /></WhileTrue>
+                                    <Circle Width="40" Height="40" Alignment="Center" Color="{tone}" />
+                                </Press>
+                            </Each>
+                        </Grid>
+                        <Grid Columns="1*,1*" CellSpacing="9">
+                            <Secondary Caption="Cancel" Clicked="{cancelPass}" />
+                            <Primary Caption="Save pass" Clicked="{savePass}" />
+                        </Grid>
+                    </StackPanel>
+                </WhileTrue>
+            </StackPanel>
+        </ScrollView>
+    </DockPanel>
+</Page>

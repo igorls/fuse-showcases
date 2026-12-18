@@ -1,0 +1,137 @@
+<App Background="#0B0C0F">
+    <StudioKit />
+    <JavaScript File="StudioModel.js" />
+
+    <ClientPanel>
+        <StudioShortcuts Command="{onShortcut}" />
+
+        <!-- Topmost Overlay: Floating Ctrl+K Quick Node Spawn Palette (Fuse Z-order: first child = frontmost!) -->
+        <WhileTrue Value="{paletteOpen}">
+            <NodePalette />
+        </WhileTrue>
+
+        <GraphicsView Color="#0B0C0F">
+        <DockPanel>
+            <!-- Bespoke 34px Obsidian Toolbar / Win11 Title Bar -->
+            <StudioTitleBar ux:Name="titleBar" Dock="Top" />
+
+            <!-- Right Resizable Split Pane: Live 240fps Shader Output + Contextual Inspector -->
+            <DockPanel ux:Name="rightPane" Dock="Right" Width="460" ClipToBounds="true" Color="Chrome">
+                <WhileWindowSize LessThan="1100,9999">
+                    <Change rightPane.Width="360" />
+                </WhileWindowSize>
+                <WhileWindowSize LessThan="700,9999">
+                    <Change rightPane.Dock="Bottom" />
+                    <Change rightPane.Width="100%" />
+                    <Change rightPane.Height="46%" />
+                    <Change mainSplitter.Visibility="Collapsed" />
+                    <Change previewPane.Height="190" />
+                </WhileWindowSize>
+                <WhileTrue Value="{previewExpanded}">
+                    <Change rightPane.Width="100%" />
+                    <Change rightPane.Height="100%" />
+                </WhileTrue>
+
+                <!-- Horizontal Splitter Handle (left edge of rightPane) -->
+                <Panel ux:Name="mainSplitter" Dock="Left" Width="6" HitTestMode="LocalBounds" Color="#0F1117">
+                    <SplitHandle Axis="Horizontal" Target="rightPane" Invert="true" MinSize="320" MaxSize="760" DefaultSize="460" />
+                    <Rectangle ux:Name="mainSplitLine" Width="1" Color="Hairline" Alignment="Center" />
+                    <WhileHovering>
+                        <Change mainSplitLine.Width="2" Duration=".07" />
+                        <Change mainSplitLine.Color="Acid" Duration=".07" />
+                    </WhileHovering>
+                </Panel>
+
+                <!-- Top Section: Full-Resolution Live Shader Viewport (children front-to-back!) -->
+                <Panel ux:Name="previewPane" Dock="Top" Height="340" ClipToBounds="true" Color="Void">
+                    <WhileKeyboardVisible>
+                        <Change previewPane.Height="150" Duration=".18" Easing="CubicOut" />
+                    </WhileKeyboardVisible>
+                    <WhileTrue Value="{previewExpanded}">
+                        <Change previewPane.Height="100%" />
+                    </WhileTrue>
+
+                    <!-- Front: Export / Action Toast -->
+                    <WhileTrue Value="{hasToast}">
+                        <Panel ux:Name="toastBanner" Alignment="Bottom" Margin="12,0,12,12" Padding="10,6">
+                            <Rectangle Layer="Background" CornerRadius="6" Color="#151923EE">
+                                <Stroke Width="1" Color="#D7FF3F99" />
+                            </Rectangle>
+                            <Text ux:Name="toastText" Value="{toastMessage}" Font="Mono" FontSize="10" Color="Acid" TextWrapping="Wrap" Alignment="Center" />
+                        </Panel>
+                    </WhileTrue>
+
+                    <!-- Front: Top-Left Output Badge -->
+                    <Panel Alignment="TopLeft" Margin="10,10,0,0" Padding="8,4">
+                        <Rectangle Layer="Background" CornerRadius="5" Color="#0B0C0FD8">
+                            <Stroke Width="1" Color="#2C3142" />
+                        </Rectangle>
+                        <StackPanel Orientation="Horizontal" ItemSpacing="6" Alignment="Center">
+                            <Circle Width="6" Height="6" Color="Acid" Alignment="Center" />
+                            <Text Value="{activePresetName}" Font="Bold" FontSize="10.5" Color="Ink" Alignment="Center" />
+                            <Text Value="LIVE OUTPUT" Font="Mono" FontSize="9" Color="Dim" Alignment="Center" />
+                        </StackPanel>
+                    </Panel>
+
+                    <!-- Front: Top-Right Output Controls -->
+                    <StackPanel Alignment="TopRight" Margin="0,10,10,0" Orientation="Horizontal" ItemSpacing="5">
+                        <StudioBtn ux:Name="btnPlayPause" Label="{playPauseLabel}" Clicked="{togglePlay}" />
+                        <StudioBtn ux:Name="btnResetTime" Label="0.0s" Clicked="{resetTime}" />
+                        <StudioBtn ux:Name="btnExpandPreview" Label="{expandLabel}" Clicked="{toggleExpandPreview}" />
+                    </StackPanel>
+
+                    <!-- Back: Full-Res Live 240fps GPU Shader Output -->
+                    <ShaderOutputView ux:Name="shaderOutput" Paused="{isPaused}" />
+                </Panel>
+
+                <!-- Vertical Splitter Handle between Output Viewport & Node Inspector -->
+                <Panel ux:Name="inspectorSplitter" Dock="Top" Height="6" HitTestMode="LocalBounds" Color="#0F1117">
+                    <SplitHandle Axis="Vertical" Target="previewPane" Invert="false" MinSize="200" MaxSize="620" DefaultSize="340" />
+                    <Rectangle ux:Name="inspSplitLine" Height="1" Color="Hairline" Alignment="Center" />
+                    <WhileHovering>
+                        <Change inspSplitLine.Height="2" Duration=".07" />
+                        <Change inspSplitLine.Color="Acid" Duration=".07" />
+                    </WhileHovering>
+                </Panel>
+
+                <!-- Bottom Section: Contextual Node Inspector + Live GLSL Code Editor -->
+                <StudioInspector />
+            </DockPanel>
+
+            <!-- Center Infinite Node-Graph Canvas + Floating HUD (siblings so HUD clicks never trigger canvas pan) -->
+            <Panel ClipToBounds="true" Color="Void">
+                <!-- Front: Floating Bottom-Left Minimap & Zoom HUD -->
+                <CanvasHud />
+
+                <!-- Interactive Infinite Canvas (Fuse Z-order: first child = frontmost!) -->
+                <Panel ux:Name="canvasHost" ClipToBounds="true" HitTestMode="LocalBoundsAndChildren">
+                    <CanvasViewportBehavior ux:Name="canvasCam"
+                        GridElement="infiniteGrid"
+                        WireElement="wireLayer"
+                        PanX="{panX}"
+                        PanY="{panY}"
+                        Zoom="{zoom}"
+                        WireCut="{onWireCut}"
+                        BackgroundContext="{onBackgroundContext}" />
+
+                    <!-- Middle-Front: Pan/Zoom Transformed Interactive Node Cards -->
+                    <!-- Fuse prepends transforms in list order: T(pan) * S(zoom) * p = p * zoom + pan -->
+                    <Panel ux:Name="nodeLayer" Alignment="TopLeft" TransformOrigin="TopLeft">
+                        <Translation X="{panX}" Y="{panY}" />
+                        <Scaling Factor="{zoom}" />
+                        <Each Items="{nodes}">
+                            <NodeCard />
+                        </Each>
+                    </Panel>
+
+                    <!-- Middle-Back: Batched Anti-Aliased Glowing Cubic Bezier Cables -->
+                    <BezierWireLayer ux:Name="wireLayer" />
+
+                    <!-- Back: Infinite Multi-Octave Dot & Axis Grid -->
+                    <InfiniteGrid ux:Name="infiniteGrid" />
+                </Panel>
+            </Panel>
+        </DockPanel>
+        </GraphicsView>
+    </ClientPanel>
+</App>

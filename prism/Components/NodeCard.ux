@@ -1,0 +1,96 @@
+<Panel ux:Class="NodeCard" Alignment="TopLeft" Width="188" Height="174" HitTestMode="LocalBoundsAndChildren">
+    <Translation X="{x}" Y="{y}" />
+
+    <Rectangle ux:Name="cardBg" Layer="Background" CornerRadius="9" Color="#151822">
+        <Stroke ux:Name="cardStroke" Width="1.2" Color="#2B3040" />
+        <InnerShadow Color="#FFFFFF14" Size="1" Distance="1" Angle="90" />
+    </Rectangle>
+
+    <WhileTrue Value="{selected}">
+        <Change cardBg.Color="#191D2A" Duration=".08" />
+        <Change cardStroke.Color="Acid" Duration=".08" />
+        <Change cardStroke.Width="1.8" Duration=".08" />
+    </WhileTrue>
+
+    <!-- Front layer: Input Port Sockets (Left Edge, world offset X=0, Y=140 / 156) -->
+    <Each Items="{inputPorts}">
+        <Panel Alignment="TopLeft" Width="26" Height="26" Anchor="50%,50%" HitTestMode="LocalBounds">
+            <Translation X="0" Y="{py}" />
+            <DesktopCursor Kind="Crosshair" />
+            <PortSocketBehavior NodeId="{nodeId}" PortIndex="{index}" IsOutput="false" AccentColor="{accent}" />
+            <Circle ux:Name="inDot" Width="11" Height="11" Color="#151822" Alignment="Center">
+                <Stroke Width="2" Color="{accent}" />
+            </Circle>
+            <WhileHovering>
+                <Scale Target="inDot" Factor="1.35" Duration=".07" />
+                <Change inDot.Color="{accent}" Duration=".07" />
+            </WhileHovering>
+        </Panel>
+    </Each>
+
+    <!-- Front layer: Output Port Sockets (Right Edge, world offset X=188, Y=148) -->
+    <Each Items="{outputPorts}">
+        <Panel Alignment="TopLeft" Width="26" Height="26" Anchor="50%,50%" HitTestMode="LocalBounds">
+            <Translation X="188" Y="{py}" />
+            <DesktopCursor Kind="Crosshair" />
+            <PortSocketBehavior NodeId="{nodeId}" PortIndex="{index}" IsOutput="true" AccentColor="{accent}" />
+            <Circle ux:Name="outDot" Width="11" Height="11" Color="{accent}" Alignment="Center">
+                <Stroke Width="1.5" Color="Void" />
+            </Circle>
+            <WhileHovering>
+                <Scale Target="outDot" Factor="1.35" Duration=".07" />
+            </WhileHovering>
+        </Panel>
+    </Each>
+
+    <!-- Card Body -->
+    <DockPanel>
+        <!-- Node Header (Draggable Handle) -->
+        <Panel ux:Name="nodeHeader" Dock="Top" Height="30" Padding="9,0" HitTestMode="LocalBounds">
+            <DesktopCursor Kind="Move" />
+            <NodeDragBehavior NodeId="{id}" />
+            <Rectangle Layer="Background" CornerRadius="9,9,0,0" Color="#1C202E" />
+            <Rectangle Height="2" CornerRadius="2,2,0,0" Color="{accent}" Alignment="Top" Margin="-9,0" />
+            <DockPanel>
+                <Panel Dock="Right" Padding="5,1" Alignment="CenterRight" Margin="6,0,0,0">
+                    <Rectangle Layer="Background" CornerRadius="3" Color="#131620" />
+                    <Text Value="{shortTag}" Font="Mono" FontSize="8.5" Color="{accent}" TextWrapping="NoWrap" Alignment="Center" />
+                </Panel>
+                <Text Value="{title}" Font="Bold" FontSize="11" Color="Ink" Alignment="CenterLeft" TextWrapping="NoWrap" TextTruncation="Standard" />
+            </DockPanel>
+        </Panel>
+
+        <!-- Node Body: Live GPU 128x128 FBO Thumbnail + Port Labels -->
+        <Panel Padding="8,6,8,8" HitTestMode="LocalBounds">
+            <NodeDragBehavior NodeId="{id}" />
+            <DockPanel>
+                <!-- Live GPU Node Thumbnail -->
+                <Panel Dock="Top" Height="96" ClipToBounds="true" Margin="0,0,0,6">
+                    <Rectangle Layer="Background" CornerRadius="5" Color="Void">
+                        <Stroke Width="1" Color="#252A38" />
+                    </Rectangle>
+                    <WhileTrue Value="{hasError}">
+                        <Panel Alignment="Bottom" Color="#DC2626DD" Padding="5,2">
+                            <Text Value="GLSL ERROR" Font="Mono" FontSize="8.5" Color="Ink" Alignment="Center" />
+                        </Panel>
+                    </WhileTrue>
+                    <NodeThumbnail NodeId="{id}" CornerRadius="5" />
+                </Panel>
+
+                <!-- Port Labels Row -->
+                <DockPanel>
+                    <StackPanel Dock="Left" ItemSpacing="4" Alignment="CenterLeft">
+                        <Each Items="{inputPorts}">
+                            <Text Value="{label}" Font="Mono" FontSize="9" Color="Muted" Margin="4,0,0,0" />
+                        </Each>
+                    </StackPanel>
+                    <StackPanel Dock="Right" ItemSpacing="4" Alignment="CenterRight">
+                        <Each Items="{outputPorts}">
+                            <Text Value="{label}" Font="Mono" FontSize="9" Color="Muted" Margin="0,0,4,0" />
+                        </Each>
+                    </StackPanel>
+                </DockPanel>
+            </DockPanel>
+        </Panel>
+    </DockPanel>
+</Panel>

@@ -1,0 +1,16 @@
+<RangeControl ux:Class="Fader" HitTestMode="LocalBounds" Height="42" Minimum="0" Maximum="1" Focus.IsFocusable="false">
+    <LinearRangeBehavior />
+    <Circle ux:Name="cap" Width="15" Height="15" Color="Paper" Alignment="CenterLeft" Anchor="50%,50%" />
+    <Panel ClipToBounds="true" Height="4" Alignment="VerticalCenter">
+        <Rectangle ux:Name="dim" Color="#4B4B52" CornerRadius="2" />
+        <Rectangle Color="Acid" CornerRadius="2" />
+    </Panel>
+    <ProgressAnimation>
+        <Move Target="cap" X="1" RelativeTo="ParentSize" />
+        <Move Target="dim" X="1" RelativeTo="ParentSize" />
+    </ProgressAnimation>
+    <WhilePressed>
+        <Scale Target="cap" Factor="1.36" Duration=".14" Easing="CubicOut" />
+        <Change cap.Color="Acid" Duration=".12" />
+    </WhilePressed>
+</RangeControl>

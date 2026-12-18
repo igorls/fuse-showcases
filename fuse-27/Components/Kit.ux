@@ -1,0 +1,115 @@
+<Panel ux:Class="FestivalKit">
+    <float4 ux:Global="Acid" ux:Value="#DEFF47" />
+    <float4 ux:Global="Night" ux:Value="#101011" />
+    <float4 ux:Global="Paper" ux:Value="#FAF9F6" />
+    <float4 ux:Global="Haze" ux:Value="#B7B7BA" />
+    <float4 ux:Global="Rule" ux:Value="#303033" />
+    <float4 ux:Global="Surface" ux:Value="#212124" />
+
+    <Text ux:Class="PageTitle" Color="Paper" Font="Bold" FontSize="32" />
+    <Text ux:Class="Heading" Color="Paper" Font="Bold" FontSize="22" />
+    <Text ux:Class="Label" Color="Paper" Font="Medium" FontSize="16" />
+    <Text ux:Class="BodyCopy" Color="Haze" TextWrapping="Wrap" FontSize="16" LineSpacing="5" />
+    <Text ux:Class="Meta" Color="Haze" FontSize="13" />
+    <Text ux:Class="ActionText" Color="Acid" Font="Medium" FontSize="14" />
+    <Rectangle ux:Class="Divider" Color="Rule" Height="1" />
+    <Panel ux:Class="Press" HitTestMode="LocalBounds">
+        <WhilePressed>
+            <Scale Factor=".95" Duration=".08" DurationBack=".19" Easing="CubicOut" />
+        </WhilePressed>
+        <WhileHovering><Change this.Opacity=".85" Duration=".12" /></WhileHovering>
+    </Panel>
+    <Press ux:Class="Target" Width="48" Height="48" />
+    <Path ux:Class="Glyph" Width="23" Height="23" Extents="0,0,24,24" StretchMode="Uniform" Alignment="Center" Ink="#FAF9F6" Weight="1.85">
+        <float4 ux:Property="Ink" />
+        <float ux:Property="Weight" />
+        <Stroke Width="{ReadProperty Weight}" Color="{ReadProperty Ink}" LineCap="Round" LineJoin="Round" />
+    </Path>
+    <Path ux:Class="Solid" Width="22" Height="22" Extents="0,0,24,24" StretchMode="Uniform" Alignment="Center" Color="Paper" />
+    <Glyph ux:Class="PlusIcon" Data="M0 0L0 0Z M5 12H19 M12 5V19" />
+    <Glyph ux:Class="TickIcon" Data="M0 0L0 0Z M4 12L9 17L20 6" />
+    <Glyph ux:Class="CloseIcon" Data="M0 0L0 0Z M5 5L19 19M5 19L19 5" />
+    <Glyph ux:Class="BackIcon" Data="M0 0L0 0Z M20 12H4M11 5L4 12L11 19" />
+    <Glyph ux:Class="ArrowIcon" Data="M0 0L0 0Z M4 12H20M13 5L20 12L13 19" />
+    <Glyph ux:Class="NextIcon" Data="M0 0L0 0Z M9 5L16 12L9 19" />
+    <Glyph ux:Class="PassIcon" Data="M0 0L0 0Z M3 5H21V9C17 9 17 15 21 15V19H3V15C7 15 7 9 3 9ZM14 6V8M14 11V13M14 16V18" />
+    <Glyph ux:Class="TuneIcon" Data="M0 0L0 0Z M3 7H7M12 7H21 M3 17H13M18 17H21 M7 7A2.5 2.5 0 1 0 12 7A2.5 2.5 0 1 0 7 7M13 17A2.5 2.5 0 1 0 18 17A2.5 2.5 0 1 0 13 17" />
+    <Glyph ux:Class="SearchIcon" Data="M0 0L0 0Z M3 10.5A7.5 7.5 0 1 0 18 10.5A7.5 7.5 0 1 0 3 10.5 M16 16L21 21" />
+    <Glyph ux:Class="PinIcon" Data="M0 0L0 0Z M12 22C9 18 4 14 4 9A8 8 0 0 1 20 9C20 14 15 18 12 22Z M9.5 9A2.5 2.5 0 1 0 14.5 9A2.5 2.5 0 1 0 9.5 9Z" />
+    <Glyph ux:Class="WaveIcon" Data="M0 0L0 0Z M3 10V14M7.5 6V18M12 2V22M16.5 8V16M21 10V14" />
+    <Solid ux:Class="PlayIcon" Data="M0 0L0 0Z M6 4C6 2 7.5 2 9 3L21 11C22 11.7 22 12.4 21 13L9 21C7.5 22 6 22 6 20Z" />
+    <Solid ux:Class="PauseIcon" Data="M0 0L0 0Z M5 4H10V20H5ZM14 4H19V20H14Z" />
+    <Solid ux:Class="SkipIcon" Data="M0 0L0 0Z M4 4L16 12L4 20ZM17 4H20V20H17Z" />
+    <Solid ux:Class="PrevIcon" Data="M0 0L0 0Z M20 4L8 12L20 20ZM4 4H7V20H4Z" />
+
+    <!-- Drawn lettering on a fixed 100-unit grid. The logo doesn't need an installed font. -->
+    <Panel ux:Class="Wordmark" Width="109" Height="32" Ink="#FAF9F6">
+        <float4 ux:Property="Ink" />
+        <Path StretchMode="Fill" Extents="0,0,336,100" Color="{ReadProperty Ink}"
+            Data="M0 0L0 0Z M10 3H82L79 29H39L38 40H74L71 64H35L31 97H0Z M86 3H118L112 64Q111 74 121 74Q131 74 132 64L138 3H169L163 65Q160 99 119 99Q76 99 80 63Z M245 34H215Q216 23 206 23Q198 23 198 29Q197 34 211 38Q246 46 243 67Q241 99 202 99Q161 99 164 65H195Q194 77 205 77Q213 77 214 71Q215 65 199 62Q163 54 168 31Q171 1 210 1Q249 1 245 34Z M255 3H329L326 28H284L283 38H320L317 61H280L279 72H322L319 97H245Z" />
+    </Panel>
+    <Press ux:Class="Primary" Height="52" Caption="Continue" Paint="#DEFF47">
+        <string ux:Property="Caption" />
+        <float4 ux:Property="Paint" />
+        <Label Alignment="Center" Value="{ReadProperty Caption}" Color="Night" Font="Bold" />
+        <Rectangle Layer="Background" Color="{ReadProperty Paint}" CornerRadius="14" />
+    </Press>
+    <Press ux:Class="Secondary" Height="50" Caption="Back">
+        <string ux:Property="Caption" />
+        <Label Alignment="Center" Value="{ReadProperty Caption}" />
+        <Rectangle Layer="Background" Color="Surface" CornerRadius="14" />
+    </Press>
+    <DockPanel ux:Class="TopBar" Height="62" Padding="6,0" Caption="">
+        <string ux:Property="Caption" />
+        <Target Dock="Left" Clicked="{back}"><BackIcon /></Target>
+        <Label FontSize="18" Value="{ReadProperty Caption}" Alignment="Center" Margin="0,0,48,0" />
+    </DockPanel>
+
+    <Panel ux:Class="Portrait" ClipToBounds="true" Color="#29292C">
+        <Image File="{cover}" StretchMode="Fill" Width="{photoW}" Height="{photoH}" Alignment="TopLeft" X="{photoX}" Y="{photoY}" />
+    </Panel>
+    <Target ux:Class="SaveSet" Clicked="{save}">
+        <TickIcon ux:Name="check" Ink="Night" Opacity="0" Width="19" Height="19" Weight="2.2" />
+        <PlusIcon ux:Name="plus" Width="20" Height="20" />
+        <Circle ux:Name="disk" Color="#111113CF" Width="31" Height="31" Alignment="Center">
+            <Stroke Color="#FFFFFF40" Width="1" />
+        </Circle>
+        <WhileTrue Value="{saved}">
+            <Change disk.Color="Acid" Duration=".16" />
+            <Change plus.Opacity="0" Duration=".1" />
+            <Rotate Target="plus" Degrees="90" Duration=".19" />
+            <Change check.Opacity="1" Duration=".16" />
+        </WhileTrue>
+    </Target>
+    <Panel ux:Class="NavItem" Height="62" HitTestMode="LocalBounds" Clicked="{visit}">
+        <WhileWindowSize LessThan="9999,490">
+            <Change this.Height="49" />
+            <Change symbol.Height="20" />
+            <Change symbol.Width="20" />
+        </WhileWindowSize>
+        <StackPanel Alignment="Center" ItemSpacing="4">
+            <Glyph ux:Name="symbol" Data="{icon}" Ink="#A6A6AD" Weight="1.7" />
+            <Text ux:Name="caption" Font="Medium" FontSize="11" Color="#A6A6AD" Value="{title}" Alignment="Center" />
+        </StackPanel>
+        <WhileTrue Value="{active}">
+            <Change symbol.Ink="Acid" Duration=".18" />
+            <Change caption.Color="Acid" Duration=".18" />
+            <Move Target="symbol" Y="-1" Duration=".2" Easing="BackOut" />
+        </WhileTrue>
+        <WhilePressed><Scale Factor=".92" Duration=".1" /></WhilePressed>
+    </Panel>
+    <Panel ux:Class="SetLine" Height="76">
+        <DockPanel>
+            <SaveSet Dock="Right" Alignment="CenterRight" />
+            <DockPanel HitTestMode="LocalBounds" Clicked="{open}">
+                <Portrait Dock="Left" Width="54" Height="54" Alignment="CenterLeft" Margin="0,0,13,0" />
+                <StackPanel Alignment="CenterLeft" ItemSpacing="4">
+                    <Label Value="{name}" FontSize="17" Font="Bold" />
+                    <Meta Value="{slot}" />
+                </StackPanel>
+                <WhilePressed><Change this.Opacity=".65" Duration=".1" /></WhilePressed>
+            </DockPanel>
+        </DockPanel>
+        <Divider Alignment="Bottom" Opacity=".62" Margin="67,0,6,0" />
+    </Panel>
+</Panel>

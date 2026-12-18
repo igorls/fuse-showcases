@@ -1,0 +1,19 @@
+<Panel ux:Class="FilterChip" HitTestMode="LocalBounds">
+	<string ux:Property="Label" />
+	<bool ux:Property="Selected" />
+
+	<Text Value="{Property this.Label}" FontSize="13" Font="Bold" Color="#94A3B8" Margin="14,7" Alignment="Center" ux:Name="label" />
+	<Rectangle Layer="Background" CornerRadius="16" Color="#1E293B" ux:Name="bg">
+		<Stroke Width="1" Color="#334155" ux:Name="stroke" />
+	</Rectangle>
+
+	<WhileTrue Value="{Property this.Selected}">
+		<Change bg.Color="#38BDF8" Duration="0.18" />
+		<Change stroke.Color="#38BDF8" Duration="0.18" />
+		<Change label.Color="#0F172A" Duration="0.18" />
+	</WhileTrue>
+
+	<WhilePressed>
+		<Scale Factor="0.95" Duration="0.08" />
+	</WhilePressed>
+</Panel>

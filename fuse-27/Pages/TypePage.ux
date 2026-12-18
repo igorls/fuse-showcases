@@ -1,0 +1,127 @@
+<Page ux:Class="TypePage">
+	<Router ux:Dependency="router" />
+	<JavaScript File="TypePage.js" />
+
+	<ScrollView KeepFocusInView="false">
+		<StackPanel Margin="20,16,20,28" ItemSpacing="18">
+			<!-- Header -->
+			<StackPanel ItemSpacing="4">
+				<Text Value="Font rendering" FontSize="13" Color="#DEFF47" />
+				<Text Value="Typography" FontSize="24" Font="Bold" Color="#FAF9F6" />
+				<Text Value="Compare contrast, weight and spacing as you drag the sliders." FontSize="13" Color="#B7B7BA" TextWrapping="Wrap" />
+			</StackPanel>
+
+			<!-- Live Font size & Line spacing Scrubber -->
+			<StackPanel Padding="16" ItemSpacing="12">
+				<DockPanel>
+					<Text Dock="Left" Value="Test type" FontSize="13" Font="Bold" Color="#DEFF47" />
+					<Text Dock="Right" Value="{specimenMeta}" FontSize="12" Color="#B7B7BA" />
+				</DockPanel>
+
+				<Text Value="Sphinx of black quartz, judge my vow — 0123456789" FontSize="{liveSize}" LineSpacing="{liveSpacing}" Color="#FAF9F6" TextWrapping="Wrap" />
+				<Text Value="The quick brown fox jumps over the lazy dog. Fine kerning, crisp stems, and readable body prose at every scale." FontSize="{liveSize}" LineSpacing="{liveSpacing}" Color="#D8D8DA" TextWrapping="Wrap" />
+
+				<StackPanel ItemSpacing="4" Margin="0,6,0,0">
+					<DockPanel>
+						<Text Dock="Left" Value="Font Size" FontSize="12" Color="#B7B7BA" />
+						<Text Dock="Right" Value="{liveSizeLabel}" FontSize="12" Font="Bold" Color="#DEFF47" />
+					</DockPanel>
+					<Slider Focus.IsFocusable="false" Minimum="10" Maximum="42" Value="{liveSize}" />
+				</StackPanel>
+
+				<StackPanel ItemSpacing="4">
+					<DockPanel>
+						<Text Dock="Left" Value="Line Spacing" FontSize="12" Color="#B7B7BA" />
+						<Text Dock="Right" Value="{liveSpacingLabel}" FontSize="12" Font="Bold" Color="#DEFF47" />
+					</DockPanel>
+					<Slider Focus.IsFocusable="false" Minimum="0" Maximum="16" Value="{liveSpacing}" />
+				</StackPanel>
+
+				<Rectangle Layer="Background" CornerRadius="14" Color="#1D1D20">
+					<Stroke Width="1" Color="#303033" />
+				</Rectangle>
+			</StackPanel>
+
+			<!-- Light-on-Dark vs Dark-on-Light Gamma Comparison -->
+			<Grid Columns="1*,1*" CellSpacing="12">
+				<!-- Dark Card -->
+				<StackPanel Padding="16" ItemSpacing="8">
+					<Text Value="LIGHT ON DARK" FontSize="11" Font="Bold" Color="#DEFF47" />
+					<Text Value="Editorial Heading" FontSize="20" Font="Bold" Color="#FFFFFF" TextWrapping="Wrap" />
+					<Text Value="Subtle grayscale anti-aliasing often looks slightly thinner or sharper on dark surfaces due to linear vs sRGB alpha blending." FontSize="13" LineSpacing="3" Color="#E2E8F0" TextWrapping="Wrap" />
+					<Text Value="11 pt caption · São Paulo, 12–14 Mar" FontSize="11" Color="#B7B7BA" TextWrapping="Wrap" />
+					<Rectangle Layer="Background" CornerRadius="14" Color="#101011">
+						<Stroke Width="1" Color="#334155" />
+					</Rectangle>
+				</StackPanel>
+
+				<!-- Light Card -->
+				<StackPanel Padding="16" ItemSpacing="8">
+					<Text Value="DARK ON LIGHT" FontSize="11" Font="Bold" Color="#0284C7" />
+					<Text Value="Editorial Heading" FontSize="20" Font="Bold" Color="#101011" TextWrapping="Wrap" />
+					<Text Value="On crisp white backgrounds, stems can appear heavier or fuzzier when glyphs are rasterized without stem-darkening or subpixel LCD filtering." FontSize="13" LineSpacing="3" Color="#334155" TextWrapping="Wrap" />
+					<Text Value="11 pt caption · São Paulo, 12–14 Mar" FontSize="11" Color="#64748B" TextWrapping="Wrap" />
+					<Rectangle Layer="Background" CornerRadius="14" Color="#FAF9F6">
+						<Stroke Width="1" Color="#D8D8DA" />
+					</Rectangle>
+				</StackPanel>
+			</Grid>
+
+			<!-- Full Type Scale -->
+			<StackPanel Padding="16" ItemSpacing="12">
+				<Text Value="TYPE SCALE (REGULAR &amp; BOLD)" FontSize="11" Font="Bold" Color="#DEFF47" />
+
+				<StackPanel ItemSpacing="2">
+					<Text Value="Display · 36pt Bold" FontSize="11" Color="#64748B" />
+					<Text Value="Fuse Open 3.0" FontSize="36" Font="Bold" Color="#FAF9F6" />
+				</StackPanel>
+				<Rectangle Height="1" Color="#303033" />
+
+				<StackPanel ItemSpacing="2">
+					<Text Value="Title · 24pt Bold" FontSize="11" Color="#64748B" />
+					<Text Value="Native Performance, Single Codebase" FontSize="24" Font="Bold" Color="#FAF9F6" TextWrapping="Wrap" />
+				</StackPanel>
+				<Rectangle Height="1" Color="#303033" />
+
+				<StackPanel ItemSpacing="2">
+					<Text Value="Section · 18pt Regular" FontSize="11" Color="#64748B" />
+					<Text Value="Declarative UX markup with reactive JavaScript and real-time OpenGL rendering." FontSize="18" Color="#E2E8F0" TextWrapping="Wrap" />
+				</StackPanel>
+				<Rectangle Height="1" Color="#303033" />
+
+				<StackPanel ItemSpacing="2">
+					<Text Value="Body · 14pt Regular" FontSize="11" Color="#64748B" />
+					<Text Value="Watch how lowercase curves (a, e, g, s), thin verticals (i, l, t), and diagonal strokes (v, w, x, z) align with the pixel grid across paragraphs. Numbers &amp; punctuation: 0123456789 · $1,284.50 · 99.98% · (foo_bar) [a/b] {x: 42} ← → ★ — “quotes”." FontSize="14" LineSpacing="4" Color="#D8D8DA" TextWrapping="Wrap" />
+				</StackPanel>
+				<Rectangle Height="1" Color="#303033" />
+
+				<StackPanel ItemSpacing="4">
+					<Text Value="Small UI Sizes · 13pt / 12pt / 11pt / 10pt" FontSize="11" Color="#64748B" />
+					<Text Value="13pt Regular — Secondary metadata, card descriptions, and list subtitles." FontSize="13" Color="#E2E8F0" TextWrapping="Wrap" />
+					<Text Value="12pt Bold — BADGES, CHIPS, BUTTON LABELS &amp; STATUS INDICATORS" FontSize="12" Font="Bold" Color="#FAF9F6" TextWrapping="Wrap" />
+					<Text Value="11pt Regular — Timestamps, commit hashes (c5959e0), and footnotes." FontSize="11" Color="#B7B7BA" TextWrapping="Wrap" />
+					<Text Value="10pt Regular — Micro labels where hinting and DPI accuracy show immediately." FontSize="10" Color="#B7B7BA" TextWrapping="Wrap" />
+				</StackPanel>
+
+				<Rectangle Layer="Background" CornerRadius="14" Color="#1D1D20">
+					<Stroke Width="1" Color="#303033" />
+				</Rectangle>
+			</StackPanel>
+
+			<!-- Font Styles Specimen -->
+			<StackPanel Padding="16" ItemSpacing="8">
+				<Text Value="BUILT-IN FONT STYLES" FontSize="11" Font="Bold" Color="#DEFF47" />
+				<Text Value="Light — Pack my box with five dozen liquor jugs." FontSize="16" Font="Light" Color="#FAF9F6" TextWrapping="Wrap" />
+				<Text Value="Regular — Pack my box with five dozen liquor jugs." FontSize="16" Font="Regular" Color="#FAF9F6" TextWrapping="Wrap" />
+				<Text Value="Medium — Pack my box with five dozen liquor jugs." FontSize="16" Font="Medium" Color="#FAF9F6" TextWrapping="Wrap" />
+				<Text Value="Bold — Pack my box with five dozen liquor jugs." FontSize="16" Font="Bold" Color="#FAF9F6" TextWrapping="Wrap" />
+				<Text Value="Italic — Pack my box with five dozen liquor jugs." FontSize="16" Font="Italic" Color="#E2E8F0" TextWrapping="Wrap" />
+				<Text Value="BoldItalic — Pack my box with five dozen liquor jugs." FontSize="16" Font="BoldItalic" Color="#E2E8F0" TextWrapping="Wrap" />
+
+				<Rectangle Layer="Background" CornerRadius="14" Color="#1D1D20">
+					<Stroke Width="1" Color="#303033" />
+				</Rectangle>
+			</StackPanel>
+		</StackPanel>
+	</ScrollView>
+</Page>

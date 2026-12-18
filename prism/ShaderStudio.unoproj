@@ -1,0 +1,15 @@
+{
+  "Title": "PRISM — Live GLSL Shader Studio",
+  "RootNamespace": "",
+  "Packages": [
+    "Fuse",
+    "FuseJS"
+  ],
+  "Includes": [
+    "*.ux:UX",
+    "Components/*.ux:UX",
+    "*.js:Bundle",
+    "Native/*.uno",
+    "Assets/Fonts/*.ttf:Bundle"
+  ]
+}

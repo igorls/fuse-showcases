@@ -1,0 +1,98 @@
+<DockPanel ux:Class="StudioInspector" Color="Chrome" ClipToBounds="true">
+    <Rectangle Dock="Top" Height="1" Color="Hairline" />
+
+    <!-- Inspector Header -->
+    <DockPanel Dock="Top" Height="38" Padding="12,0" Color="#14161D">
+        <Rectangle Dock="Bottom" Height="1" Color="Hairline" />
+        <StackPanel Dock="Right" Orientation="Horizontal" ItemSpacing="6" Alignment="Center">
+            <WhileTrue Value="{canDeleteSelected}">
+                <StudioBtn ux:Name="btnDisconnectNode" Label="Unwire" Clicked="{disconnectSelected}" />
+                <StudioBtn ux:Name="btnDeleteNode" Label="Delete" Clicked="{deleteSelected}" />
+            </WhileTrue>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" ItemSpacing="8" Alignment="CenterLeft">
+            <Rectangle Width="8" Height="8" CornerRadius="2" Color="{selectedAccent}" Alignment="Center" />
+            <Text Value="{selectedTitle}" Font="Bold" FontSize="12.5" Color="Ink" Alignment="Center" />
+            <Panel Padding="5,1" Alignment="Center">
+                <Rectangle Layer="Background" CornerRadius="3" Color="#1F222E" />
+                <Text Value="{selectedCategory}" Font="Mono" FontSize="9" Color="{selectedAccent}" Alignment="Center" />
+            </Panel>
+        </StackPanel>
+    </DockPanel>
+
+    <!-- Body: Parameter Sliders + Live GLSL Code Editor (for Custom GLSL nodes) -->
+    <ScrollView ux:Name="inspectorScroll" KeepFocusInView="true">
+        <StackPanel Padding="12,10,12,16" ItemSpacing="10">
+            <!-- Parameters Grid -->
+            <StackPanel ItemSpacing="6">
+                <Text Value="PARAMETERS" Font="Mono" FontSize="9.5" Color="Dim" Margin="0,0,0,2" />
+                <Each Items="{selectedParams}">
+                    <StackPanel ItemSpacing="2">
+                        <DockPanel>
+                            <Text Value="{label}" Font="Medium" FontSize="11" Color="Muted" Alignment="CenterLeft" />
+                            <Text Dock="Right" Value="{formatted}" Font="Mono" FontSize="10.5" Color="Ink" Alignment="CenterRight" />
+                        </DockPanel>
+                        <StudioSlider Minimum="{min}" Maximum="{max}" Value="{value}" />
+                    </StackPanel>
+                </Each>
+            </StackPanel>
+
+            <!-- Live GLSL Code Editor (visible when selected node is Custom GLSL) -->
+            <WhileTrue Value="{selectedIsGlsl}">
+                <StackPanel ItemSpacing="6" Margin="0,4,0,0">
+                    <DockPanel>
+                        <Text ux:Name="glslHeaderLabel" Value="LIVE GLSL ES 1.00" Font="Mono" FontSize="9" Color="Dim" Alignment="CenterLeft" />
+                        <WhileTrue Value="{= isDesktop() }">
+                            <Change glslHeaderLabel.Value="LIVE GLSL ES 1.00  ·  TAB / CTRL+Z" />
+                        </WhileTrue>
+                        <Panel Dock="Right" Padding="7,2" Alignment="Center">
+                            <Rectangle ux:Name="statusBg" Layer="Background" CornerRadius="4" Color="#112820">
+                                <Stroke ux:Name="statusBd" Width="1" Color="#34D39966" />
+                            </Rectangle>
+                            <Text ux:Name="glslStatusText" Value="{glslStatusLabel}" Font="Mono" FontSize="9.5" Color="Emerald" Alignment="Center" />
+                            <WhileTrue Value="{glslHasError}">
+                                <Change statusBg.Color="#2E1216" />
+                                <Change statusBd.Color="#F8717188" />
+                                <Change glslStatusText.Color="Danger" />
+                            </WhileTrue>
+                        </Panel>
+                    </DockPanel>
+
+                    <WhileTrue Value="{glslHasError}">
+                        <Panel ux:Name="glslErrorBanner" Padding="9,7">
+                            <Rectangle Layer="Background" CornerRadius="6" Color="#261114">
+                                <Stroke Width="1" Color="#F8717166" />
+                            </Rectangle>
+                            <Text ux:Name="glslErrorText" Value="{glslError}" Font="Mono" FontSize="10.5" Color="Danger" TextWrapping="Wrap" />
+                        </Panel>
+                    </WhileTrue>
+
+                    <Panel Height="230" ClipToBounds="true">
+                        <DesktopCursor Kind="IBeam" />
+                        <Rectangle Layer="Background" CornerRadius="7" Color="#0A0B0E">
+                            <Stroke ux:Name="editorBorder" Width="1" Color="#282D3B" />
+                            <InnerShadow Color="#00000080" Size="6" Distance="2" Angle="90" />
+                        </Rectangle>
+                        <WhileTrue Value="{glslHasError}">
+                            <Change editorBorder.Color="#F8717188" />
+                        </WhileTrue>
+                        <ScrollView ux:Name="glslCodeScroll" Padding="10,8" KeepFocusInView="false">
+                            <TextView ux:Name="glslEditor" Value="{selectedCode}" Font="Mono" FontSize="11.5" LineSpacing="3" TextColor="#D9E2F2" CaretColor="Acid" SelectionColor="#D7FF3F40" TextWrapping="NoWrap" MinHeight="210" />
+                        </ScrollView>
+                    </Panel>
+                </StackPanel>
+            </WhileTrue>
+
+            <!-- Compact Interaction Hint Footer -->
+            <Panel Padding="8,6" Margin="0,4,0,0">
+                <Rectangle Layer="Background" CornerRadius="5" Color="#14161D">
+                    <Stroke Width="1" Color="#222633" />
+                </Rectangle>
+                <Text ux:Name="hintFooterText" Value="Pinch: Zoom  ·  Drag: Pan  ·  Ports: Wire  ·  + Node: Add" Font="Mono" FontSize="9" Color="Dim" TextWrapping="Wrap" Alignment="CenterLeft" />
+                <WhileTrue Value="{= isDesktop() }">
+                    <Change hintFooterText.Value="Wheel: Zoom  ·  Drag: Pan  ·  R-Click: Cut  ·  F: Fit  ·  Ctrl+K: Add" />
+                </WhileTrue>
+            </Panel>
+        </StackPanel>
+    </ScrollView>
+</DockPanel>

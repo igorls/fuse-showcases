@@ -1,0 +1,117 @@
+<Page ux:Class="Grounds" Color="Night">
+    <Path ux:Class="Cartography" StretchMode="Fill" Extents="0,0,360,320" HitTestMode="None" />
+    <ScrollView ux:Name="mapScroll" KeepFocusInView="false">
+        <StackPanel MaxWidth="680" Padding="0,10,0,30">
+            <DockPanel Margin="20,0,12,5" Height="52">
+                <Target Dock="Right" Clicked="{resetMap}" ux:Name="resetZoom">
+                    <Glyph Data="M0 0L0 0Z M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15 M9 12H15M12 9V15" />
+                </Target>
+                <PageTitle Value="Festival map" Alignment="CenterLeft" />
+            </DockPanel>
+            <Panel ux:Name="world" Height="313" ClipToBounds="true" Color="#1C2221">
+                <WhileWindowSize GreaterThan="400,720"><Change world.Height="365" /></WhileWindowSize>
+                <WhileWindowSize GreaterThan="530,1"><Change world.Height="412" /></WhileWindowSize>
+                <StackPanel Alignment="BottomRight" Margin="8,10" ItemSpacing="3">
+                    <Target ux:Name="moreZoom" Clicked="{zoomIn}">
+                        <PlusIcon />
+                        <Circle Width="39" Height="39" Color="#101011F2" Alignment="Center" />
+                    </Target>
+                    <Target ux:Name="lessZoom" Clicked="{zoomOut}">
+                        <Glyph Data="M0 0L0 0Z M5 12H19" />
+                        <Circle Width="39" Height="39" Color="#101011F2" Alignment="Center" />
+                    </Target>
+                </StackPanel>
+                <StackPanel Alignment="TopLeft" Margin="14,12" ItemSpacing="3" HitTestMode="None">
+                    <Solid Data="M0 0L0 0Z M12 3L20 22L12 17L4 22Z" Width="18" Height="18" />
+                    <Label Value="N" FontSize="11" Alignment="Center" />
+                </StackPanel>
+                <Panel ux:Name="ground" HitTestMode="LocalBoundsAndChildren">
+                    <InteractiveTransform ux:Name="camera" ZoomFactor="{zoom}" Translation="{pan}" />
+                    <ZoomGesture Target="camera" Minimum="1" Maximum="2.6" />
+                    <PanGesture Target="camera" ConstrainElement="world" />
+                    <Each Items="{mapPins}">
+                        <Press X="{left}" Y="{top}" Anchor="50%,50%" Height="48" HitTestMode="LocalBounds" Clicked="{pick}">
+                            <StackPanel Orientation="Horizontal" Alignment="Center" ItemSpacing="6" Padding="12,0">
+                                <Circle ux:Name="pinLight" Color="{hue}" Width="8" Height="8" Alignment="Center" />
+                                <Label ux:Name="pinLabel" Value="{name}" Font="Bold" FontSize="14" Alignment="Center" />
+                            </StackPanel>
+                            <Rectangle ux:Name="pinBase" Alignment="VerticalCenter" Height="34" CornerRadius="17" Color="#121414">
+                                <Stroke ux:Name="pinStroke" Width="1" Color="#737976" />
+                            </Rectangle>
+                            <WhileTrue Value="{here}">
+                                <Change pinLabel.Color="Night" Duration=".15" />
+                                <Change pinBase.Color="Acid" Duration=".15" />
+                                <Change pinStroke.Color="Acid" Duration=".15" />
+                                <Change pinLight.Color="Night" Duration=".15" />
+                                <Scale Factor="1.08" Duration=".25" Easing="BackOut" />
+                            </WhileTrue>
+                            <WhileTrue Value="{start}">
+                                <Change pinStroke.Color="Paper" Duration=".12" />
+                                <Change pinStroke.Width="2" />
+                            </WhileTrue>
+                        </Press>
+                    </Each>
+                    <WhileTrue Value="{animated}">
+                        <LetFloat ux:Name="journey" Value="0" />
+                        <WhileActive><Cycle Target="journey.Value" Low="0" High="1" Frequency=".28" Waveform="Sawtooth" /></WhileActive>
+                        <Circle Alignment="TopLeft" Width="12" Height="12" Anchor="50%,50%" Color="Paper" HitTestMode="None">
+                            <Translation XY="pathPointAtDistance(trail, {journey})" />
+                            <Stroke Color="#1D3021" Width="2" />
+                        </Circle>
+                    </WhileTrue>
+                    <Cartography Data="{route}" ux:Name="trail">
+                        <Stroke Color="Acid" Width="4" LineJoin="Round" LineCap="Round" />
+                    </Cartography>
+                    <Cartography Data="{lanes}">
+                        <Stroke Color="#606765" Width="2" LineJoin="Round" />
+                    </Cartography>
+                    <!-- The three halls and service yards occupy the gaps in the same 360 x 320 site grid as the route. -->
+                    <Cartography Color="#383D3A" Data="M0 0L0 0Z M49 236H120V243H49Z M190 35H214V62H190Z M219 28H270V61H219Z M276 37H295V61H276Z M233 218H282V260H233Z M148 273H181V309H148Z M224 274H242V309H224Z" />
+                    <Cartography Data="M0 0L0 0Z M54 35H142L152 25H61ZM142 35L152 25V99L142 109Z M225 98L235 88H305V155L296 164V98Z M49 181L59 171H154V220L144 231V181Z" Color="#535A57" />
+                    <Cartography Data="M0 0L0 0Z M56 39H141V108H56Z M65 40L65 107M75 40V107M85 40V107M95 40V107M105 40V107M115 40V107M125 40V107M135 40V107" Color="#763F35">
+                        <Stroke Width="1" Color="#BD6047" />
+                    </Cartography>
+                    <Cartography Data="M0 0L0 0Z M226 101H295V162H226Z M232 101L226 107 M244 101L226 119 M256 101L226 131 M268 101L226 143 M280 101L226 155 M292 101L231 162 M295 110L243 162 M295 122L255 162 M295 134L267 162 M295 146L279 162" Color="#475B34">
+                        <Stroke Width="1" Color="#7C9650" />
+                    </Cartography>
+                    <Cartography Data="M0 0L0 0Z M50 184H143V230H50Z M54 190H139 M54 195H139 M54 200H139 M54 205H139 M54 210H139 M54 215H139 M54 220H139 M54 225H139" Color="#423A62">
+                        <Stroke Width="1" Color="#71639C" />
+                    </Cartography>
+                    <Cartography Data="M0 0L0 0Z M-0 135L20 112L41 137L24 162L0 151Z M0 192L30 161L44 167L33 237L0 261Z M13 267L38 250L117 249L124 311L37 297Z M303 39L359 61V171L316 170L321 121Z M303 191H360V283H302L302 249L279 217Z M170 0H259L276 18L177 23Z" Color="#233731" />
+                    <Cartography Data="M0 0L0 0Z M5 10L172 10L182 16L309 14L346 46L345 277L309 302H30L21 184V58L5 10Z M0 269L170 267L222 268H360 M163 0V68L166 111L156 163L167 218V263 M206 30V320 M0 149H164 M174 178H360">
+                        <Stroke Width="1.4" Color="#454B48" />
+                    </Cartography>
+                    <Cartography Data="M0 0L0 0Z M0 306L75 320 M0 290L128 320M0 280L174 320M247 320L360 277M267 320L360 288 M325 0L360 34M311 0L360 47">
+                        <Stroke Width="5" Color="#373D3B" />
+                    </Cartography>
+                    <Cartography Data="M0 0L0 0Z M0 300L93 320M255 320L360 283M318 0L360 41">
+                        <Stroke Width="1" Color="#909290" />
+                    </Cartography>
+                </Panel>
+            </Panel>
+            <StackPanel Padding="20,17,20,10" ItemSpacing="10">
+                <DockPanel>
+                    <Target Dock="Right" Clicked="{startHere}" ux:Name="reverse">
+                        <Glyph Ink="Acid" Data="M0 0L0 0Z M3 7H20L15 2M21 17H4L9 22" />
+                        <Circle Width="42" Height="42" Alignment="Center" Color="Surface" />
+                    </Target>
+                    <StackPanel Alignment="CenterLeft" ItemSpacing="4">
+                        <With Data="{targetInfo}"><Heading Value="{name}" FontSize="24" /></With>
+                        <Meta Value="{distance}" Color="Acid" FontSize="14" />
+                    </StackPanel>
+                </DockPanel>
+                <With Data="{targetInfo}"><BodyCopy Value="{text}" FontSize="15" LineSpacing="3" /></With>
+                <DockPanel Margin="0,2,0,5">
+                    <Press Dock="Left" Height="44" Clicked="{startHere}"><ActionText Value="Start here" Alignment="Center" /></Press>
+                    <Press Dock="Right" Height="44" Clicked="{showGate}"><Meta Value="Reset route" Alignment="Center" /></Press>
+                </DockPanel>
+                <Divider />
+                <WhileCount Items="{nearby}" GreaterThan="0">
+                    <Heading Value="At this stage" Margin="0,8,0,0" />
+                </WhileCount>
+                <Each Items="{nearby}"><SetLine /></Each>
+                <Meta Value="Illustrative venue and walking times" Margin="0,8" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollView>
+</Page>

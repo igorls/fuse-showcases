@@ -1,0 +1,53 @@
+<Panel ux:Class="NodePalette" HitTestMode="LocalBoundsAndChildren">
+    <Panel ux:Name="paletteCard" MaxWidth="460" MaxHeight="575" Alignment="Top" Margin="14,56,14,14" HitTestMode="LocalBoundsAndChildren">
+        <Rectangle Layer="Background" CornerRadius="10" Color="#15171F">
+            <Stroke Width="1" Color="#323749" />
+            <InnerShadow Color="#FFFFFF14" Size="1" Distance="1" Angle="90" />
+        </Rectangle>
+        <DockPanel Padding="14">
+            <StackPanel Dock="Top" ItemSpacing="8" Margin="0,0,0,10">
+                <DockPanel>
+                    <Text Value="ADD SHADER NODE" Font="Mono" FontSize="10" Color="Acid" Alignment="CenterLeft" />
+                    <StudioBtn Dock="Right" Label="Close" Clicked="{closePalette}" />
+                </DockPanel>
+                <Panel Height="34" Padding="10,0">
+                    <Rectangle Layer="Background" CornerRadius="6" Color="Void">
+                        <Stroke Width="1" Color="#2C3142" />
+                    </Rectangle>
+                    <TextInput ux:Name="paletteSearch" Value="{paletteQuery}" PlaceholderText="Search noise, voronoi, warp, feedback, glsl..." PlaceholderColor="Dim" TextColor="Ink" CaretColor="Acid" Font="Mono" FontSize="12" Alignment="VerticalCenter" />
+                </Panel>
+            </StackPanel>
+
+            <ScrollView MaxHeight="455">
+                <StackPanel ItemSpacing="5">
+                    <Each Items="{paletteItems}">
+                        <Panel HitTestMode="LocalBounds" Height="42" Padding="10,0" Clicked="{spawn}">
+                            <DesktopCursor Kind="Pointer" />
+                            <Rectangle ux:Name="itemBg" Layer="Background" CornerRadius="6" Color="#1B1E28">
+                                <Stroke ux:Name="itemBd" Width="1" Color="#262B3A" />
+                            </Rectangle>
+                            <DockPanel>
+                                <Rectangle Dock="Left" Width="4" Height="22" CornerRadius="2" Color="{accent}" Alignment="Center" Margin="0,0,10,0" />
+                                <Panel Dock="Right" Padding="6,2" Alignment="Center">
+                                    <Rectangle Layer="Background" CornerRadius="3" Color="#111319" />
+                                    <Text Value="{category}" Font="Mono" FontSize="9" Color="{accent}" Alignment="Center" />
+                                </Panel>
+                                <StackPanel Alignment="CenterLeft" ItemSpacing="1">
+                                    <Text Value="{title}" Font="Medium" FontSize="12.5" Color="Ink" />
+                                    <Text Value="{ioSummary}" Font="Mono" FontSize="9.5" Color="Dim" />
+                                </StackPanel>
+                            </DockPanel>
+                            <WhileHovering>
+                                <Change itemBg.Color="#242838" Duration=".06" />
+                                <Change itemBd.Color="#D7FF3F77" Duration=".06" />
+                            </WhileHovering>
+                        </Panel>
+                    </Each>
+                </StackPanel>
+            </ScrollView>
+        </DockPanel>
+    </Panel>
+    <Panel Layer="Background" Color="#050609B8" HitTestMode="LocalBounds">
+        <Clicked><Callback Handler="{closePalette}" /></Clicked>
+    </Panel>
+</Panel>

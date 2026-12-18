@@ -1,0 +1,57 @@
+<Page ux:Class="LabPage">
+	<Router ux:Dependency="router" />
+	<JavaScript File="LabPage.js" />
+
+	<ScrollView KeepFocusInView="false">
+		<StackPanel Margin="20,16,20,24" ItemSpacing="18">
+			<StackPanel ItemSpacing="4">
+				<Text Value="Transforms and gestures" FontSize="13" Color="#DEFF47" />
+				<Text Value="Interaction lab" FontSize="22" Font="Bold" Color="#FAF9F6" />
+			</StackPanel>
+
+			<!-- Interactive animated card -->
+			<Panel Height="180" HitTestMode="LocalBounds" Clicked="{bumpCounter}" ux:Name="stage">
+				<StackPanel Alignment="Center" ItemSpacing="8">
+					<Circle Width="64" Height="64" Color="#DEFF47" Alignment="Center" ux:Name="orb">
+						<Text Value="{tapCount}" FontSize="22" Font="Bold" Color="#101011" Alignment="Center" />
+					</Circle>
+					<Text Value="Tap or hold the disc" FontSize="14" Color="#D8D8DA" Alignment="Center" />
+					<Text Value="{scaleLabel}" FontSize="12" Color="#B7B7BA" Alignment="Center" />
+				</StackPanel>
+
+				<Rectangle Layer="Background" CornerRadius="{cornerRadius}" Color="#1D1D20" ux:Name="cardBg">
+					<Stroke Width="2" Color="#DEFF47" />
+				</Rectangle>
+
+				<WhilePressed>
+					<Scale Target="orb" Factor="1.22" Duration="0.18" Easing="BackOut" />
+					<Change cardBg.Color="#303033" Duration="0.12" />
+				</WhilePressed>
+
+				<WhileTrue Value="{spinEnabled}">
+					<Spin Target="orb" Frequency="0.35" />
+				</WhileTrue>
+			</Panel>
+
+			<!-- Controls -->
+			<StackPanel Padding="16" ItemSpacing="14">
+				<DockPanel>
+					<Text Dock="Left" Value="Spin continuously" FontSize="14" Color="#E2E8F0" Alignment="CenterLeft" />
+					<Switch Dock="Right" Value="{spinEnabled}" Alignment="CenterRight" />
+				</DockPanel>
+
+				<StackPanel ItemSpacing="6">
+					<DockPanel>
+						<Text Dock="Left" Value="Corner radius" FontSize="14" Color="#E2E8F0" />
+						<Text Dock="Right" Value="{radiusLabel}" FontSize="13" Color="#DEFF47" />
+					</DockPanel>
+					<Slider Focus.IsFocusable="false" Minimum="0" Maximum="48" Value="{cornerRadius}" />
+				</StackPanel>
+
+				<Rectangle Layer="Background" CornerRadius="14" Color="#1D1D20">
+					<Stroke Width="1" Color="#303033" />
+				</Rectangle>
+			</StackPanel>
+		</StackPanel>
+	</ScrollView>
+</Page>

@@ -1,0 +1,110 @@
+<Page ux:Class="TimelinePage" Color="Night">
+    <NavigatorSwipe How="Back" Direction="LeftEdge" />
+    <DockPanel MaxWidth="730">
+        <DockPanel Dock="Top" Height="57" Padding="6,0,18,0">
+            <Target ux:Name="timelineBack" Clicked="{back}" Dock="Left"><BackIcon /></Target>
+            <Press ux:Name="playDay" Clicked="{rollTime}" Dock="Right">
+                <StackPanel Orientation="Horizontal" Alignment="CenterRight" ItemSpacing="7">
+                    <WhileTrue Value="{ticking}">
+                        <PauseIcon Width="15" Height="15" Color="Acid" />
+                        <ActionText Value="Pause day" />
+                    </WhileTrue>
+                    <WhileFalse Value="{ticking}">
+                        <PlayIcon Width="15" Height="15" Color="Acid" />
+                        <ActionText Value="Play day" />
+                    </WhileFalse>
+                </StackPanel>
+            </Press>
+            <Heading Value="Timeline" FontSize="20" Alignment="CenterLeft" />
+        </DockPanel>
+        <ScrollView ux:Name="timeScroll" KeepFocusInView="false">
+            <StackPanel Padding="18,4,18,27" ItemSpacing="10">
+                <Grid ColumnCount="3" RowCount="1" CellSpacing="6" Height="44">
+                    <Each Items="{timeDays}"><Choice /></Each>
+                </Grid>
+                <DockPanel Height="60">
+                    <StackPanel Alignment="CenterLeft" Orientation="Horizontal" ItemSpacing="7" Dock="Left">
+                        <Text ux:Name="showClock" Font="Bold" FontSize="45" Color="Paper" Value="{timeText}" />
+                        <WhileTrue Value="{tomorrow}"><ActionText Value="+1" Alignment="Center" /></WhileTrue>
+                    </StackPanel>
+                    <StackPanel Alignment="CenterRight" ItemSpacing="3">
+                        <Label Value="Simulated time" FontSize="14" Alignment="Right" />
+                        <Meta Value="Drag to scrub" Alignment="Right" />
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Padding="0,0,7,0">
+                    <StackPanel Dock="Left" Width="56" Margin="0,10,0,0" ItemSpacing="4">
+                        <Each Items="{stageLanes}">
+                            <Panel Height="29"><Label Value="{place}" FontSize="14" Color="{hue}" Alignment="CenterLeft" /></Panel>
+                        </Each>
+                    </StackPanel>
+                    <RangeControl ux:Name="timeAxis" Focus.IsFocusable="false" Minimum="0" Maximum="1" Value="{cursor}" HitTestMode="LocalBounds" Height="115">
+                        <LinearRangeBehavior />
+                        <Pressed><Callback Handler="{pauseTime}" /></Pressed>
+
+                        <Panel ux:Name="needle" Width="14" Anchor="50%,50%" Alignment="Left" HitTestMode="None">
+                            <Circle Color="Paper" Width="12" Height="12" Alignment="Top" />
+                            <Rectangle Width="2" Color="Paper" Margin="0,5,0,0" />
+                        </Panel>
+                        <ProgressAnimation><Move Target="needle" X="1" RelativeTo="ParentSize" /></ProgressAnimation>
+                        <Grid ColumnCount="9" RowCount="1" Margin="0,10" HitTestMode="None">
+                            <Each Count="9"><Rectangle Width="1" Color="#1010115A" Alignment="Left" /></Each>
+                        </Grid>
+                        <StackPanel Margin="0,10,0,0" ItemSpacing="4" HitTestMode="None">
+                            <Each Items="{stageLanes}">
+                                <Panel Height="29">
+                                    <Each Items="{bars}">
+                                        <Rectangle X="{x}" Width="{span}" Color="{color}" CornerRadius="5">
+                                            <WhileTrue Value="{bookmarked}">
+                                                <TickIcon Width="15" Height="15" Weight="2.5" Ink="Night" />
+                                            </WhileTrue>
+                                        </Rectangle>
+                                    </Each>
+                                    <Rectangle Color="#26262B" CornerRadius="5" />
+                                </Panel>
+                            </Each>
+                        </StackPanel>
+                    </RangeControl>
+                </DockPanel>
+                <Panel Height="17" Margin="54,-9,0,4">
+                    <Meta Value="16:00" FontSize="12" Alignment="Left" />
+                    <Meta Value="19:00" FontSize="12" X="33%" Anchor="50%,0%" Alignment="TopLeft" />
+                    <Meta Value="22:00" FontSize="12" X="66%" Anchor="50%,0%" Alignment="TopLeft" />
+                    <Meta Value="01:00" FontSize="12" Alignment="Right" />
+                </Panel>
+                <Each Items="{stageLanes}">
+                    <StackPanel>
+                        <Divider />
+                        <DockPanel Height="40">
+                            <Press Dock="Left" Clicked="{locateStage}">
+                                <StackPanel Orientation="Horizontal" Alignment="CenterLeft" ItemSpacing="6" Padding="0,0,14,0">
+                                    <PinIcon Ink="{hue}" Width="14" Height="14" />
+                                    <Label Value="{place}" FontSize="14" Color="{hue}" />
+                                </StackPanel>
+                            </Press>
+                            <Meta ux:Name="statusText" Value="{status}" Alignment="CenterRight" />
+                            <WhileTrue Value="{live}"><Change statusText.Color="Acid" /></WhileTrue>
+                        </DockPanel>
+                        <WhileTrue Value="{show}">
+                            <With Data="{focusAct}">
+                                <DockPanel Height="55" Margin="0,0,0,4">
+                                    <SaveSet Dock="Right" Alignment="CenterRight" />
+                                    <Press Clicked="{open}">
+                                        <DockPanel>
+                                            <Portrait Dock="Left" Width="52" Height="52" Alignment="CenterLeft" Margin="0,0,14,0" />
+                                            <StackPanel Alignment="CenterLeft" ItemSpacing="3">
+                                                <Label Value="{name}" FontSize="18" Font="Bold" />
+                                                <Meta Value="{timeRange}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Press>
+                                </DockPanel>
+                            </With>
+                        </WhileTrue>
+                    </StackPanel>
+                </Each>
+                <Meta TextWrapping="Wrap" Value="All times in São Paulo. Play day covers nine hours in 36 seconds. Check marks show your saved sets." LineSpacing="3" />
+            </StackPanel>
+        </ScrollView>
+    </DockPanel>
+</Page>

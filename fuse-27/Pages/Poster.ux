@@ -1,0 +1,88 @@
+<Page ux:Class="PosterPage" Color="Night">
+    <JavaScript File="Poster.js" />
+    <DockPanel>
+        <DockPanel Dock="Top" Padding="5,0,14,0" Height="59" MaxWidth="680">
+            <Target Dock="Left" ux:Name="printBack" Clicked="{back}"><BackIcon /></Target>
+            <Press Dock="Right" Clicked="{savePrint}" Padding="9,0" ux:Name="printPng">
+                <ActionText Value="{exportLabel}" Alignment="Center" />
+            </Press>
+            <Heading Value="Poster press" FontSize="18" Alignment="CenterLeft" Margin="7,0,0,0" />
+        </DockPanel>
+        <ScrollView ux:Name="pressScroll" KeepFocusInView="false">
+            <StackPanel MaxWidth="490" Padding="17,0,17,30" ItemSpacing="8">
+                <WhileTrue Value="{hasPrint}">
+                    <Meta Value="{printResult}" TextWrapping="Wrap" Color="Acid" Margin="0,4,0,8" />
+                </WhileTrue>
+                <Panel ux:Name="printFrame" Height="width(printFrame) + 50" ClipToBounds="true" Color="#141016">
+                    <Panel ux:Name="badge" Alignment="CenterRight" Margin="0,0,16,0" Width="82" Height="82" HitTestMode="LocalBounds">
+                        <Fuse.Physics.Draggable Bounds="printFrame" />
+                        <Fuse.Physics.WhileDragging>
+                            <Scale Factor="1.10" Duration=".19" Easing="BackOut" />
+                        </Fuse.Physics.WhileDragging>
+                        <Panel>
+                            <Rotation Degrees="-15" />
+                            <StackPanel Alignment="Center">
+                                <Label Value="SP" Font="Bold" FontSize="14" Color="Night" Alignment="Center" />
+                                <Text Value="27" Font="Bold" FontSize="30" Color="Night" Alignment="Center" Margin="0,-5,0,0" />
+                            </StackPanel>
+                            <Path Data="M100.00 50.00L92.63 55.61L98.30 62.94L89.73 66.46L93.30 75.00L84.11 76.18L85.36 85.36L76.18 84.11L75.00 93.30L66.46 89.73L62.94 98.30L55.61 92.63L50.00 100.00L44.39 92.63L37.06 98.30L33.54 89.73L25.00 93.30L23.82 84.11L14.64 85.36L15.89 76.18L6.70 75.00L10.27 66.46L1.70 62.94L7.37 55.61L0.00 50.00L7.37 44.39L1.70 37.06L10.27 33.54L6.70 25.00L15.89 23.82L14.64 14.64L23.82 15.89L25.00 6.70L33.54 10.27L37.06 1.70L44.39 7.37L50.00 0.00L55.61 7.37L62.94 1.70L66.46 10.27L75.00 6.70L76.18 15.89L85.36 14.64L84.11 23.82L93.30 25.00L89.73 33.54L98.30 37.06L92.63 44.39Z" Color="{ink}" StretchMode="Uniform" />
+                        </Panel>
+                    </Panel>
+                    <With Data="{posterAct}">
+                        <DockPanel Height="56" Alignment="Top" Padding="14,0">
+                            <Wordmark Width="90" Height="28" Dock="Left" Alignment="CenterLeft" />
+                            <Label Value="{edition}" Font="Bold" FontSize="13" Alignment="CenterRight" />
+                        </DockPanel>
+                        <StackPanel Alignment="Bottom">
+                            <WhileTrue Value="{hasWord}">
+                                <Path Data="{word}" Width="74%" Height="72" Color="Paper" StretchMode="Uniform" ContentAlignment="Left" Alignment="Left" FillRule="EvenOdd" Margin="14,0,0,9" />
+                            </WhileTrue>
+                            <WhileFalse Value="{hasWord}">
+                                <Text Value="{caps}" Color="Paper" Font="Bold" FontSize="43" Margin="14,0,0,8" />
+                            </WhileFalse>
+                            <DockPanel Color="{ink}" Height="50" Padding="14,0">
+                                <Label Dock="Right" Value="{stage}" Color="Night" Font="Bold" Alignment="CenterRight" FontSize="17" />
+                                <StackPanel Alignment="CenterLeft" ItemSpacing="1">
+                                    <Label Value="{printDate}" Color="Night" Font="Bold" FontSize="15" />
+                                    <Meta Value="SÃO PAULO  /  BRASIL" Color="Night" FontSize="11" />
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                        <Rectangle>
+                            <LinearGradient StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Offset="0" Color="#08081182" />
+                                <GradientStop Offset=".27" Color="#0F101100" />
+                                <GradientStop Offset=".52" Color="#0F101100" />
+                                <GradientStop Offset=".88" Color="#0D0910CB" />
+                            </LinearGradient>
+                        </Rectangle>
+                        <Panel Alignment="Top" Height="width(printFrame)" ClipToBounds="true">
+                            <WhileTrue Value="{dotScreen}"><Halftone Spacing="4.5" Smoothness="1.4" DotTint=".54" PaperTint=".72" Intensity=".93" /></WhileTrue>
+                            <Panel>
+                                <WhileTrue Value="{duotone}"><Duotone Light="{ink}" Shadow="#24003F" Amount="{mix}" /></WhileTrue>
+                                <Portrait />
+                            </Panel>
+                        </Panel>
+                    </With>
+                </Panel>
+                <DockPanel Height="48">
+                    <Target ux:Name="printPrev" Dock="Left" Clicked="{previousPoster}"><Glyph Data="M0 0L0 0Z M15 5L8 12L15 19" /></Target>
+                    <Target ux:Name="printNext" Dock="Right" Clicked="{nextPoster}"><NextIcon /></Target>
+                    <With Data="{posterAct}"><Label Value="{name}" Alignment="Center" Font="Bold" /></With>
+                </DockPanel>
+                <Grid Columns="1*,1*,1*" CellSpacing="7" Height="43">
+                    <Each Items="{styles}"><Choice /></Each>
+                </Grid>
+                <WhileTrue Value="{duotone}">
+                    <DockPanel Padding="3,0">
+                        <Meta Dock="Left" Value="Ink" Width="40" Alignment="CenterLeft" />
+                        <Meta Dock="Right" Value="{mixLabel}" Width="52" TextAlignment="Right" Alignment="CenterRight" />
+                        <Fader ux:Name="inkAmount" Value="{mix}" Margin="6,0" />
+                    </DockPanel>
+                </WhileTrue>
+                <Meta Value="Drag the star to place it. Your pass sets the ink color." TextWrapping="Wrap" LineSpacing="3" />
+                <Secondary Clicked="{pass}" Caption="Customize my pass" Margin="0,8,0,0" />
+            </StackPanel>
+        </ScrollView>
+    </DockPanel>
+</Page>

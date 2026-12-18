@@ -1,0 +1,19 @@
+{
+  "Title": "FUSE / 27",
+  "RootNamespace": "",
+  "Packages": [
+    "Fuse",
+    "FuseJS"
+  ],
+  "Includes": [
+    "*.ux:UX",
+    "Pages/*.ux:UX",
+    "Components/*.ux:UX",
+    "*.js:Bundle",
+    "Pages/*.js:Bundle",
+    "Native/*.uno",
+    "Art/*.png:Bundle",
+    "Music/Fuse27.mp4:Bundle",
+    "Music/Fuse27.bands:Bundle"
+  ]
+}

@@ -1,0 +1,107 @@
+<App Background="#101011">
+    <Router ux:Name="router" />
+    <JavaScript File="Festival.js" />
+    <ClientPanel>
+        <WhileTrue Value="{= isDesktop() }">
+            <DesktopKeys Shortcut="{shortcut}" />
+        </WhileTrue>
+        <WhileTrue Value="{conflictOpen}">
+            <Panel Color="#000A" HitTestMode="LocalBoundsAndChildren">
+                <StackPanel Alignment="Bottom" MaxWidth="470" Padding="22,26" ItemSpacing="14">
+                    <Heading Value="{modalTitle}" TextWrapping="Wrap" />
+                    <BodyCopy Value="{conflictText}" />
+                    <Primary Caption="{replaceLabel}" Clicked="{confirmChange}" />
+                    <Secondary Caption="Keep my plan" Clicked="{dismissClash}" />
+                    <Rectangle Layer="Background" CornerRadius="21,21,0,0" Color="#19191C" />
+                    <AddingAnimation>
+                        <Move Y="1" RelativeTo="Size" Duration=".31" Easing="ExponentialOut" />
+                    </AddingAnimation>
+                </StackPanel>
+            </Panel>
+        </WhileTrue>
+        <DockPanel>
+            <TitleBar ux:Name="titleBar" Dock="Top" Visibility="Collapsed" />
+            <WhileTrue Value="{= isDesktop() }">
+                <Change titleBar.Visibility="Visible" />
+            </WhileTrue>
+            <ScrollView ux:Name="rail" Visibility="Collapsed" Dock="Left" Width="104" Background="#171719">
+              <StackPanel ux:Name="railMenu" Padding="0,25,0,22" ItemSpacing="15">
+                <WhileWindowSize LessThan="9999,490">
+                    <Change railLogo.Visibility="Collapsed" />
+                    <Change railMenu.Padding="0,5" />
+                    <Change railMenu.ItemSpacing="1" />
+                    <Change rail.Width="78" />
+                </WhileWindowSize>
+                <Wordmark ux:Name="railLogo" Width="69" Height="23" Margin="0,0,0,26" Alignment="Center" />
+                <Each Items="{tabs}"><NavItem /></Each>
+                <Target ux:Name="railPass" Alignment="Center" Clicked="{pass}"><PassIcon /></Target>
+                <Target ux:Name="railLab" Alignment="Center" Clicked="{lab}"><TuneIcon /></Target>
+              </StackPanel>
+            </ScrollView>
+            <WhileFalse Value="{immersive}">
+                <WhileWindowSize GreaterThan="1000,1"><Sidecar Dock="Right" /></WhileWindowSize>
+            </WhileFalse>
+            <StackPanel ux:Name="bottomBar" Dock="Bottom" Color="Night">
+                <Divider />
+                <Grid ColumnCount="5" RowCount="1" Padding="3,0,3,1">
+                    <Each Items="{tabs}"><NavItem /></Each>
+                </Grid>
+            </StackPanel>
+            <WhileWindowSize GreaterThan="550,1">
+                <WhileFalse Value="{immersive}"><Change rail.Visibility="Visible" /></WhileFalse>
+                <Change bottomBar.Visibility="Collapsed" />
+            </WhileWindowSize>
+            <WhileTrue Value="{immersive}"><Change bottomBar.Visibility="Collapsed" /></WhileTrue>
+            <WhileTrue Value="{mini}">
+                <WhileWindowSize LessThan="999,9999"><MiniPlayer Dock="Bottom" /></WhileWindowSize>
+            </WhileTrue>
+            <Panel>
+                <WhileTrue Value="{toast}">
+                    <DockPanel Alignment="Top" Margin="13,10" Padding="15,0,3,0" Height="54" MaxWidth="505">
+                        <Press Dock="Right" Clicked="{undo}" Width="65">
+                            <Label Value="Undo" FontSize="14" Color="Night" Font="Bold" Alignment="Center" />
+                        </Press>
+                        <Label Value="{message}" Color="Night" FontSize="14" TextWrapping="Wrap" Alignment="CenterLeft" />
+                        <Rectangle Layer="Background" CornerRadius="12" Color="Acid" />
+                        <AddingAnimation><Move Y="-14" Duration=".22" Easing="CubicOut" /></AddingAnimation>
+                    </DockPanel>
+                </WhileTrue>
+                <Navigator DefaultPath="discover" ux:Name="outlet">
+                    <Discover ux:Name="discover" Activated="{syncPage}" />
+                    <DirectoryPage ux:Template="lineup" Activated="{syncPage}" />
+                    <Artist ux:Template="artist" Activated="{syncPage}" />
+                    <Studio ux:Name="studio" Activated="{syncPage}" />
+                    <Grounds ux:Template="map" Activated="{syncPage}" />
+                    <Planner ux:Template="plan" Activated="{syncPage}" />
+                    <PassPage ux:Template="pass" Activated="{syncPage}" />
+                    <ConsolePage ux:Template="console" Activated="{syncPage}" />
+                    <TimelinePage ux:Template="timeline" Activated="{syncPage}" />
+                    <PosterPage ux:Template="poster" Activated="{syncPage}" />
+                    <Lights ux:Template="lights" Activated="{syncPage}" />
+                    <Page ux:Template="repos" Activated="{syncPage}" Color="Night">
+                        <NavigatorSwipe How="Back" Direction="LeftEdge" />
+                        <DockPanel MaxWidth="740">
+                            <TopBar Dock="Top" Caption="Fuse lab" />
+                            <ReposPage router="router" />
+                        </DockPanel>
+                    </Page>
+                    <RepoDetailPage ux:Template="detail" router="router" Activated="{syncPage}" />
+                    <Page ux:Template="type" Activated="{syncPage}" Color="Night">
+                        <NavigatorSwipe How="Back" Direction="LeftEdge" />
+                        <DockPanel MaxWidth="740">
+                            <TopBar Dock="Top" Caption="Fuse lab" />
+                            <TypePage router="router" />
+                        </DockPanel>
+                    </Page>
+                    <Page ux:Template="lab" Activated="{syncPage}" Color="Night">
+                        <NavigatorSwipe How="Back" Direction="LeftEdge" />
+                        <DockPanel MaxWidth="740">
+                            <TopBar Dock="Top" Caption="Fuse lab" />
+                            <LabPage router="router" />
+                        </DockPanel>
+                    </Page>
+                </Navigator>
+            </Panel>
+        </DockPanel>
+    </ClientPanel>
+</App>

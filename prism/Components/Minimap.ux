@@ -1,0 +1,35 @@
+<StackPanel ux:Class="CanvasHud" Alignment="BottomLeft" Margin="14,0,0,14" ItemSpacing="8">
+    <!-- Floating Minimap Card -->
+    <Panel Width="184" Height="104" ClipToBounds="true">
+        <Rectangle Layer="Background" CornerRadius="8" Color="#111319E8">
+            <Stroke Width="1" Color="#2A2F3F" />
+            <InnerShadow Color="#00000066" Size="5" Distance="1" Angle="90" />
+        </Rectangle>
+        <Panel Padding="6">
+            <Each Items="{minimapNodes}">
+                <Rectangle Alignment="TopLeft" Width="{w}" Height="{h}" CornerRadius="2" Color="{accent}" Opacity="{op}">
+                    <Translation X="{mx}" Y="{my}" />
+                </Rectangle>
+            </Each>
+            <Text Value="MINIMAP" Font="Mono" FontSize="8.5" Color="Dim" Alignment="TopLeft" Margin="2,0" />
+            <Text Value="{graphStats}" Font="Mono" FontSize="8.5" Color="Muted" Alignment="BottomRight" Margin="2,0" />
+        </Panel>
+    </Panel>
+
+    <!-- Zoom & Fit Pill Bar -->
+    <Panel Padding="6,4">
+        <Rectangle Layer="Background" CornerRadius="7" Color="#111319EE">
+            <Stroke Width="1" Color="#2A2F3F" />
+        </Rectangle>
+        <StackPanel Orientation="Horizontal" ItemSpacing="5" Alignment="CenterLeft">
+            <StudioBtn ux:Name="btnZoomOut" Label="-" Clicked="{zoomOut}" />
+            <Panel Width="44" Alignment="Center">
+                <Text ux:Name="zoomLabel" Value="{zoomPercent}" Font="Mono" FontSize="10.5" Color="Ink" Alignment="Center" />
+            </Panel>
+            <StudioBtn ux:Name="btnZoomIn" Label="+" Clicked="{zoomIn}" />
+            <Rectangle Width="1" Height="14" Color="Hairline" Alignment="Center" Margin="2,0" />
+            <StudioBtn ux:Name="btnZoomReset" Label="100%" Clicked="{resetZoom}" />
+            <StudioBtn ux:Name="btnFitView" Label="Fit [F]" Clicked="{fitView}" />
+        </StackPanel>
+    </Panel>
+</StackPanel>

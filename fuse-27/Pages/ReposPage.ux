@@ -1,0 +1,47 @@
+<Page ux:Class="ReposPage">
+    <Router ux:Dependency="router" />
+    <JavaScript File="ReposPage.js" />
+    <DockPanel>
+        <StackPanel Dock="Top" Margin="18,0,18,9" ItemSpacing="8">
+            <DockPanel Height="44">
+                <Press Dock="Right" Clicked="{toggleMode}" Padding="7,0">
+                    <ActionText Value="{modeLabel}" Alignment="Center" />
+                </Press>
+                <Heading Value="fuse-open" FontSize="23" Alignment="CenterLeft" />
+            </DockPanel>
+            <DockPanel Padding="12,0" Height="46">
+                <SearchIcon Dock="Left" Width="18" Height="18" Ink="Haze" Margin="0,0,9,0" />
+                <TextInput ux:Name="repoSearch" Value="{searchQuery}" PlaceholderText="Filter GitHub projects" PlaceholderColor="Haze" TextColor="Paper" CaretColor="Acid" FontSize="15" Alignment="VerticalCenter" />
+                <Rectangle Layer="Background" CornerRadius="10" Color="Surface" />
+            </DockPanel>
+            <Grid Columns="1*,1*,1.3*" Height="42" CellSpacing="6">
+                <Each Items="{filters}"><Choice /></Each>
+            </Grid>
+            <DockPanel MinHeight="38">
+                <Press Dock="Right" Clicked="{refresh}" Padding="8,0,0,0" ux:Name="refreshRepos">
+                    <ActionText Value="{refreshLabel}" Alignment="Center" />
+                </Press>
+                <Meta ux:Name="repoStatus" Value="{statusText}" TextWrapping="Wrap" Alignment="CenterLeft" LineSpacing="2" />
+            </DockPanel>
+        </StackPanel>
+        <ScrollView ux:Name="repoList" KeepFocusInView="false">
+            <PullToReload ReloadHandler="{pull}">
+                <State ux:Binding="PulledPastThreshold"><Change repoStatus.Value="Release to refresh" /></State>
+            </PullToReload>
+            <StackPanel Padding="18,0,18,26">
+                <Each Items="{visibleRepos}">
+                    <StackPanel ux:Name="project" HitTestMode="LocalBounds" Clicked="{openDetail}" ItemSpacing="7" Margin="0,0,0,16">
+                        <Divider Margin="0,0,0,10" />
+                        <DockPanel>
+                            <Meta Dock="Right" Value="{starsLabel}" Color="Acid" Alignment="CenterRight" />
+                            <Label Value="{name}" Font="Bold" FontSize="17" TextWrapping="Wrap" Margin="0,0,8,0" />
+                        </DockPanel>
+                        <BodyCopy Value="{description}" FontSize="14" LineSpacing="3" />
+                        <Meta Value="{pushedShort}" FontSize="12" />
+                        <WhilePressed><Change project.Opacity=".8" Duration=".1" /></WhilePressed>
+                    </StackPanel>
+                </Each>
+            </StackPanel>
+        </ScrollView>
+    </DockPanel>
+</Page>

@@ -1,0 +1,8 @@
+<Press ux:Class="Choice" Clicked="{choose}">
+    <Label Value="{name}" Alignment="Center" FontSize="14" ux:Name="buttonText" />
+    <Rectangle ux:Name="buttonBody" CornerRadius="11" Color="Surface" Height="39" Alignment="VerticalCenter" />
+    <WhileTrue Value="{on}">
+        <Change buttonBody.Color="Acid" Duration=".16" />
+        <Change buttonText.Color="Night" Duration=".16" />
+    </WhileTrue>
+</Press>

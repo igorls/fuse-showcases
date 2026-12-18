@@ -1,0 +1,33 @@
+<Page ux:Class="RepoDetailPage" Navigator.Reuse="None" Color="Night">
+    <Router ux:Dependency="router" />
+    <JavaScript File="RepoDetailPage.js" />
+    <NavigatorSwipe How="Back" Direction="LeftEdge" />
+    <DockPanel MaxWidth="740">
+        <DockPanel Dock="Top" Padding="5,0,18,0" Height="58">
+            <Target ux:Name="commitBack" Dock="Left" Clicked="{goBack}"><BackIcon /></Target>
+            <Press Dock="Right" Clicked="{refresh}" Padding="8,0,0,0">
+                <ActionText Value="{refreshLabel}" Alignment="Center" />
+            </Press>
+            <Label Value="Commits" Alignment="CenterLeft" Font="Bold" />
+        </DockPanel>
+        <ScrollView>
+            <StackPanel Margin="18,8,18,26" ItemSpacing="10">
+                <Heading Value="{repoName}" TextWrapping="Wrap" />
+                <BodyCopy Value="{repoDesc}" FontSize="15" LineSpacing="3" />
+                <Meta Value="{metaText}" TextWrapping="Wrap" />
+                <Meta Value="{statusText}" Color="Acid" TextWrapping="Wrap" Margin="0,4" />
+                <Each Items="{commits}">
+                    <StackPanel ItemSpacing="6" Margin="0,0,0,7">
+                        <Divider Margin="0,0,0,9" />
+                        <DockPanel>
+                            <Meta Dock="Right" Value="{date}" />
+                            <Meta Value="{sha}" Color="#C4A4FF" Font="Bold" />
+                        </DockPanel>
+                        <Label Value="{message}" FontSize="16" TextWrapping="Wrap" LineSpacing="3" />
+                        <Meta Value="{author}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Each>
+            </StackPanel>
+        </ScrollView>
+    </DockPanel>
+</Page>

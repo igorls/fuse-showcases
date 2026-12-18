@@ -1,0 +1,98 @@
+<Page ux:Class="ConsolePage" Color="Night">
+    <NavigatorSwipe How="Back" Direction="LeftEdge" />
+    <DockPanel>
+        <TopBar Dock="Top" Caption="Fuse lab" />
+        <ScrollView ux:Name="benchScroll">
+            <StackPanel Margin="20,8,20,32" MaxWidth="620">
+                <DockPanel Height="45">
+                    <WaveIcon Dock="Right" Ink="Acid" Width="26" Height="26" />
+                    <FrameMeter Color="Acid" Font="Bold" FontSize="23" Alignment="CenterLeft" />
+                </DockPanel>
+                <Meta Value="Fuse update rate and longest frame in the last second" TextWrapping="Wrap" LineSpacing="2" />
+                <Press Clicked="{openLights}" Height="107" ClipToBounds="true" Margin="0,21,0,8">
+                    <StackPanel Alignment="CenterLeft" ItemSpacing="5" Margin="15,0">
+                        <Label Value="Light show" FontSize="22" Font="Bold" Color="Night" />
+                        <Label Value="Up to 250,000 particles" FontSize="13" Color="Night" />
+                    </StackPanel>
+                    <GraphicsView Width="160" Height="160" Alignment="CenterRight" Offset="61,0" HitTestMode="None">
+                        <Lacquer Warp="1" Tint="#E2FA67" />
+                    </GraphicsView>
+                    <Rectangle Layer="Background" Color="#C4A4FF" />
+                </Press>
+                <DockPanel Height="66">
+                    <Switch Dock="Right" Value="{reduced}" Alignment="CenterRight" ux:Name="reduceMotion" />
+                    <StackPanel ItemSpacing="4" Alignment="CenterLeft">
+                        <Label Value="Reduce motion" />
+                        <Meta Value="Limit decorative animation" />
+                    </StackPanel>
+                </DockPanel>
+                <StackPanel ux:Name="windowSizeSection" Visibility="Collapsed">
+                    <Divider />
+                    <StackPanel ItemSpacing="9" Margin="0,20">
+                        <Heading Value="Window size" FontSize="18" />
+                        <Meta Value="Windows layout presets" />
+                        <Grid Columns="1*,1*,1*" CellSpacing="7">
+                            <Secondary Caption="Compact"><Clicked><SizeWindow Points="375,667" /></Clicked></Secondary>
+                            <Secondary Caption="Tall"><Clicked><SizeWindow Points="430,875" /></Clicked></Secondary>
+                            <Secondary Caption="Desktop"><Clicked><SizeWindow Points="1210,820" /></Clicked></Secondary>
+                        </Grid>
+                        <Grid Columns="1*,1*,1*" CellSpacing="7">
+                            <Secondary Caption="Small"><Clicked><SizeWindow Points="320,568" /></Clicked></Secondary>
+                            <Secondary Caption="Tablet"><Clicked><SizeWindow Points="820,840" /></Clicked></Secondary>
+                            <Secondary Caption="Wide"><Clicked><SizeWindow Points="1440,850" /></Clicked></Secondary>
+                        </Grid>
+                        <Secondary Caption="Landscape" ux:Name="landscape"><Clicked><SizeWindow Points="812,375" /></Clicked></Secondary>
+                    </StackPanel>
+                </StackPanel>
+                <Divider />
+                <Press Height="69" Clicked="{repos}">
+                    <DockPanel>
+                        <NextIcon Dock="Right" Ink="Haze" Width="17" Height="17" />
+                        <StackPanel Alignment="CenterLeft" ItemSpacing="4">
+                            <Label Value="Live repositories" />
+                            <Meta Value="GitHub API, search &amp; commits" />
+                        </StackPanel>
+                    </DockPanel>
+                </Press>
+                <Divider />
+                <Press Height="69" Clicked="{type}">
+                    <DockPanel>
+                        <NextIcon Dock="Right" Ink="Haze" Width="17" Height="17" />
+                        <StackPanel Alignment="CenterLeft" ItemSpacing="4">
+                            <Label Value="Typography" />
+                            <Meta Value="Type scale, contrast &amp; scripts" />
+                        </StackPanel>
+                    </DockPanel>
+                </Press>
+                <Divider />
+                <Press Height="69" Clicked="{controls}">
+                    <DockPanel>
+                        <NextIcon Dock="Right" Ink="Haze" Width="17" Height="17" />
+                        <StackPanel Alignment="CenterLeft" ItemSpacing="4">
+                            <Label Value="Interaction lab" />
+                            <Meta Value="Triggers, transforms &amp; sliders" />
+                        </StackPanel>
+                    </DockPanel>
+                </Press>
+                <StackPanel ux:Name="keyboardSection" Visibility="Collapsed">
+                    <Divider />
+                    <StackPanel Margin="0,22,0,18" ItemSpacing="8">
+                        <Heading Value="Keyboard" FontSize="18" />
+                        <Meta Value="Ctrl + 1 to 5    /    Switch tabs" />
+                        <Meta Value="Ctrl + P    /    My pass" />
+                        <Meta Value="F1    /    Fuse lab" />
+                        <Meta Value="Left and right    /    Step through content" TextWrapping="Wrap" />
+                        <Meta Value="Space    /    Play, pause or flip the pass" TextWrapping="Wrap" />
+                        <Meta Value="Esc    /    Cancel or go back" />
+                    </StackPanel>
+                </StackPanel>
+                <WhileTrue Value="{= isDesktop() }">
+                    <Change windowSizeSection.Visibility="Visible" />
+                    <Change keyboardSection.Visibility="Visible" />
+                </WhileTrue>
+                <Divider />
+                <Meta Margin="0,18,0,0" TextWrapping="Wrap" LineSpacing="3" Value="FUSE / 27 is a fictional festival built with Fuse Open, FuseJS and Uno. Artwork and original tracks are bundled. Only Live repositories needs a connection." />
+            </StackPanel>
+        </ScrollView>
+    </DockPanel>
+</Page>
